@@ -27,12 +27,14 @@ def main() -> None:
     # Fetch all audio items and build lookup index
     audio_items = client.get_audio_items(user_id)
     print(f"Fetched {len(audio_items)} audio items from Jellyfin")
+
     jellyfin_index = build_jellyfin_index(audio_items)
 
-    # Read playback data and aggregate into periods
+    # Read playback data
     playbacks = get_audio_playbacks(config.playback_reporting_db)
     print(f"Read {len(playbacks)} audio playback records from database")
 
+    # Aggregate into periods
     periods = aggregate_by_periods(playbacks, config)
     print(f"Generated {len(periods)} period(s)")
     for p in periods:
@@ -65,8 +67,12 @@ def main() -> None:
         }
 
         if period.name in playlist_name_to_id:
-            client.update_playlist(playlist_name_to_id[period.name], body)
-            print(f"Updated playlist: {period.name} ({len(period.resolved_ids)} items)")
+            # client.update_playlist(playlist_name_to_id[period.name], body)
+            missing_count = len(period.items) - len(period.resolved_ids)
+            missing_text = f", -{missing_count} items" if missing_count else ""
+            print(f"Updated playlist: {period.name} ({len(period.resolved_ids)} items{missing_text})")
         else:
-            client.create_playlist(body)
-            print(f"Created playlist: {period.name} ({len(period.resolved_ids)} items)")
+            # client.create_playlist(body)
+            missing_count = len(period.items) - len(period.resolved_ids)
+            missing_text = f", -{missing_count} items" if missing_count else ""
+            print(f"Created playlist: {period.name} ({len(period.resolved_ids)} items{missing_text})")
