@@ -30,6 +30,7 @@ jellyfin_music_replay/
     config.py            # Env vars, .device_id, dataclasses
     database.py          # SQLite reads (raw rows, no aggregation)
     client.py            # Jellyfin REST API (requests.Session)
+    matching.py          # Jellyfin ItemName index and playback ID matching
     periods.py           # Period definition, aggregation, playlist name generation
     main.py              # Pipeline orchestration
 ```
@@ -53,7 +54,7 @@ SQLite DB (PlaybackActivity table)
 - **Play duration, not play count**: Ranking is by total `PlayDuration` (seconds), not number of plays.
 - **Username/password auth** (not API key): API key-based auth can't update/delete playlists, so the app authenticates by username/password to obtain an access token.
 - **`database.py` returns raw rows, `periods.py` does aggregation**: Clean separation — DB layer is unaware of period logic, period logic is unaware of DB.
-- **Lookup index by `(Name, Album, AlbumArtist)` tuple**: Built once from all Jellyfin Audio items, then used to resolve each parsed ItemName to its `Id`.
+- **Lookup index by `ItemName`**: Built once from all Jellyfin Audio items using `AlbumArtists`, `Name`, and `Album`, then used to resolve playback records to their `Id`.
 
 ### API Auth Headers
 
