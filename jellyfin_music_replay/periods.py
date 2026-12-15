@@ -53,6 +53,7 @@ def _format_period_name(
         return title_template.format(year=year_str, quarter=key[1])
     elif period_type == "month":
         return title_template.format(year=year_str, month=key[1])
+    raise ValueError(f"Unsupported period type: {period_type}")
 
 
 def _build_periods(
