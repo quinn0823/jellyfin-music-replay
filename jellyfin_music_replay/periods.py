@@ -47,7 +47,7 @@ def _build_periods(
     key_fn,
     pc: PeriodConfig,
 ) -> list[Period]:
-    if pc.disabled:
+    if not pc.enabled:
         return []
 
     # Aggregate: (period_key, item_name) -> total_duration

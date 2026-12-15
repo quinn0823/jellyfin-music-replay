@@ -83,19 +83,19 @@ All settings are controlled via environment variables or a `.env` file in the pr
 
 ### Playlist Controls
 
-Each period type (year, half-year, quarter) can be independently enabled/disabled and customized:
+Each period type (year, half-year, quarter) can be independently disabled and customized:
 
 | Variable                        | Default                    | Description                         |
 | ------------------------------- | -------------------------- | ----------------------------------- |
-| `IS_YEAR_REPLAY_DISABLED`       | `false`                    | Disable year replay generation      |
+| `YEAR_REPLAY`                   | `true`                     | Generate year replay playlists      |
 | `YEAR_REPLAY_LIMIT`             | `100`                      | Max songs per year replay           |
 | `YEAR_REPLAY_YEAR_FORMAT`       | `%Y`                       | Year format (`strftime`)            |
 | `YEAR_REPLAY_TITLE_TEMPLATE`    | `Replay {year}`            | Playlist name template              |
-| `IS_HALF_REPLAY_DISABLED`       | `false`                    | Disable half-year replay generation |
+| `HALF_REPLAY`                   | `true`                     | Generate half-year replay playlists |
 | `HALF_REPLAY_LIMIT`             | `50`                       | Max songs per half-year replay      |
 | `HALF_REPLAY_YEAR_FORMAT`       | `%Y`                       | Year format (`strftime`)            |
 | `HALF_REPLAY_TITLE_TEMPLATE`    | `Replay {year} H{half}`    | Playlist name template              |
-| `IS_QUARTER_REPLAY_DISABLED`    | `false`                    | Disable quarter replay generation   |
+| `QUARTER_REPLAY`                | `true`                     | Generate quarter replay playlists   |
 | `QUARTER_REPLAY_LIMIT`          | `25`                       | Max songs per quarter replay        |
 | `QUARTER_REPLAY_YEAR_FORMAT`    | `%Y`                       | Year format (`strftime`)            |
 | `QUARTER_REPLAY_TITLE_TEMPLATE` | `Replay {year} Q{quarter}` | Playlist name template              |

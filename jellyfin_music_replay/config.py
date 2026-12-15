@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 
 @dataclass(frozen=True)
 class PeriodConfig:
-    disabled: bool
+    enabled: bool
     limit: int
     year_format: str
     title_template: str
@@ -47,7 +47,7 @@ def _env_int(key: str, default: int = 0) -> int:
 
 def _load_period_config(prefix: str, limit_default: int, template_default: str) -> PeriodConfig:
     return PeriodConfig(
-        disabled=_env_bool(f"IS_{prefix}_REPLAY_DISABLED"),
+        enabled=_env_bool(f"{prefix}_REPLAY", default=True),
         limit=_env_int(f"{prefix}_REPLAY_LIMIT", limit_default),
         year_format=_env(f"{prefix}_REPLAY_YEAR_FORMAT", "%Y"),
         title_template=_env(f"{prefix}_REPLAY_TITLE_TEMPLATE", template_default),

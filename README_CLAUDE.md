@@ -39,15 +39,15 @@
 | `PASSWORD`                      | `str`              |                              | Jellyfin 密码            |
 | `PLAYBACK_REPORTING_DB`         | `str`              |                              | 播放记录数据库路径       |
 | `IS_PUBLIC`                     | `bool`             | `False`                      | 是否允许公开访问播放列表 |
-| `IS_YEAR_REPLAY_DISABLED`       | `bool`             | `False`                      | 是否禁用年回忆生成       |
+| `YEAR_REPLAY`                   | `bool`             | `True`                       | 是否生成年回忆           |
 | `YEAR_REPLAY_LIMIT`             | `int`              | `100`                        | 年回忆数量限制           |
 | `YEAR_REPLAY_YEAR_FORMAT`       | `str` (`strftime`) | `'%Y'`                       | 年回忆年格式             |
 | `YEAR_REPLAY_TITLE_TEMPLATE`    | `str`              | `'Replay {year}'`            | 年回忆标题模板           |
-| `IS_HALF_REPLAY_DISABLED`       | `bool`             | `False`                      | 是否禁用半年回忆生成     |
+| `HALF_REPLAY`                   | `bool`             | `True`                       | 是否生成半年回忆         |
 | `HALF_REPLAY_LIMIT`             | `int`              | `50`                         | 半年回忆数量限制         |
 | `HALF_REPLAY_YEAR_FORMAT`       | `str` (`strftime`) | `'%Y'`                       | 半年回忆年格式           |
 | `HALF_REPLAY_TITLE_TEMPLATE`    | `str`              | `'Replay {year} H{half}'`    | 半年回忆标题模板         |
-| `IS_QUARTER_REPLAY_DISABLED`    | `bool`             | `False`                      | 是否禁用季度回忆生成     |
+| `QUARTER_REPLAY`                | `bool`             | `True`                       | 是否生成季度回忆         |
 | `QUARTER_REPLAY_LIMIT`          | `int`              | `25`                         | 季度回忆数量限制         |
 | `QUARTER_REPLAY_YEAR_FORMAT`    | `str` (`strftime`) | `'%Y'`                       | 季度回忆年格式           |
 | `QUARTER_REPLAY_TITLE_TEMPLATE` | `str`              | `'Replay {year} Q{quarter}'` | 季度回忆标题模板         |
