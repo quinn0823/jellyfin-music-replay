@@ -181,124 +181,129 @@
             "MediaType": "Audio"
         },
         {
-            "Name": "Can’t Feel My Face",
+            "Name": "Chasing Shadows",
             "ServerId": "95b6814630534e469deb4d12d8f242fc",
-            "Id": "990c5f003b62b6d382e1f3031d5b6109",
+            "Id": "80194968827c6babfb2015a259f48a30",
+            "CanDelete": true,
             "HasLyrics": true,
             "Container": "mp3",
-            "PremiereDate": "2021-12-17T00:00:00.0000000Z",
+            "PremiereDate": "2025-07-17T16:00:00.0000000Z",
             "ChannelId": null,
-            "RunTimeTicks": 2019265310,
-            "ProductionYear": 2021,
-            "IndexNumber": 3,
+            "RunTimeTicks": 1640275420,
+            "ProductionYear": 2025,
+            "IndexNumber": 8,
+            "ParentIndexNumber": 2,
+            "IsFolder": false,
+            "Type": "Audio",
+            "UserData": {
+                "PlaybackPositionTicks": 0,
+                "PlayCount": 0,
+                "IsFavorite": false,
+                "Played": false,
+                "Key": "Alex Warren-You\u2019ll Be Alright, Kid-0002-0008Chasing Shadows",
+                "ItemId": "80194968827c6babfb2015a259f48a30"
+            },
+            "PrimaryImageAspectRatio": 1,
+            "Artists": [
+                "Alex Warren"
+            ],
+            "ArtistItems": [
+                {
+                    "Name": "Alex Warren",
+                    "Id": "f5432f63022825c9963ab070bcc51269"
+                }
+            ],
+            "Album": "You\u2019ll Be Alright, Kid",
+            "AlbumId": "9523c2ac197e6c42e56e87dd1873c3d1",
+            "AlbumPrimaryImageTag": "83bf04db72acdad4e685a828437e35ed",
+            "AlbumArtist": "Alex Warren",
+            "AlbumArtists": [
+                {
+                    "Name": "Alex Warren",
+                    "Id": "f5432f63022825c9963ab070bcc51269"
+                }
+            ],
+            "ImageTags": {
+                "Primary": "0b1cccecf8589718153baa5f556f17f4"
+            },
+            "BackdropImageTags": [],
+            "ImageBlurHashes": {
+                "Primary": {
+                    "0b1cccecf8589718153baa5f556f17f4": "e36RrUi,6[.2w5?-OREx%K-V5iSd\u002B*RnNZK0,c]q9u0zOkenifNaS#",
+                    "83bf04db72acdad4e685a828437e35ed": "e46RrUi\u002BBM%brx?,ORJ5%J-V5$Sd#ZV_R%K0$9=MEL5QS]e.iyR*X8"
+                }
+            },
+            "LocationType": "FileSystem",
+            "MediaType": "Audio",
+            "NormalizationGain": -8.2,
+            "AlbumNormalizationGain": -11.3
+        },
+        {
+            "Name": "Burning Down",
+            "ServerId": "95b6814630534e469deb4d12d8f242fc",
+            "Id": "3afa90ef44405f4b73f17c9c77e7181c",
+            "CanDelete": true,
+            "HasLyrics": true,
+            "Container": "mp3",
+            "PremiereDate": "2024-12-05T16:00:00.0000000Z",
+            "ChannelId": null,
+            "RunTimeTicks": 1794374370,
+            "ProductionYear": 2024,
+            "IndexNumber": 1,
             "ParentIndexNumber": 1,
             "IsFolder": false,
             "Type": "Audio",
-            "ParentLogoItemId": "1783ac6fbf7d1b6a0bedaa8200db74fd",
-            "ParentBackdropItemId": "1783ac6fbf7d1b6a0bedaa8200db74fd",
-            "ParentBackdropImageTags": ["6e68516bb32b8e28c7e5d313d40dece1"],
             "UserData": {
                 "PlaybackPositionTicks": 0,
                 "PlayCount": 2,
                 "IsFavorite": false,
-                "LastPlayedDate": "2026-04-03T15:09:42.1862994Z",
+                "LastPlayedDate": "2026-12-15T14:00:16.7420291Z",
                 "Played": true,
-                "Key": "Various Artists-Sing 2: Original Motion Picture Soundtrack-0001-0003Can’t Feel My Face",
-                "ItemId": "00000000000000000000000000000000"
+                "Key": "Alex Warren-Burning Down-0001-0001Burning Down",
+                "ItemId": "3afa90ef44405f4b73f17c9c77e7181c"
             },
-            "Artists": ["Kiana Ledé"],
+            "PrimaryImageAspectRatio": 1,
+            "Artists": [
+                "Alex Warren",
+                "Joe Jonas"
+            ],
             "ArtistItems": [
                 {
-                    "Name": "Kiana Ledé",
-                    "Id": "8f48c688dadcf41a02086937628181f6"
+                    "Name": "Alex Warren",
+                    "Id": "f5432f63022825c9963ab070bcc51269"
+                },
+                {
+                    "Name": "Joe Jonas",
+                    "Id": "936ae6647a98aee7a360d21418b10739"
                 }
             ],
-            "Album": "Sing 2: Original Motion Picture Soundtrack",
-            "AlbumId": "d13b97401c1080b3cd6c799888238ecc",
-            "AlbumPrimaryImageTag": "01accfb8b134e3b1be9c6c69082e3943",
-            "AlbumArtist": "Various Artists",
+            "Album": "Burning Down",
+            "AlbumId": "8031047209178f7628536f055d96ae40",
+            "AlbumPrimaryImageTag": "3eb35c3b974cde69b732ca987cd51cad",
+            "AlbumArtist": "Alex Warren",
             "AlbumArtists": [
                 {
-                    "Name": "Various Artists",
-                    "Id": "1783ac6fbf7d1b6a0bedaa8200db74fd"
+                    "Name": "Alex Warren",
+                    "Id": "f5432f63022825c9963ab070bcc51269"
+                },
+                {
+                    "Name": "Joe Jonas",
+                    "Id": "936ae6647a98aee7a360d21418b10739"
                 }
             ],
-            "ImageTags": {},
+            "ImageTags": {
+                "Primary": "fc431effa92d9ed82726f1b24dac7da1"
+            },
             "BackdropImageTags": [],
-            "ParentLogoImageTag": "7403f49cee8605e3b611ad95490bf98e",
             "ImageBlurHashes": {
-                "Logo": {
-                    "7403f49cee8605e3b611ad95490bf98e": "OJDvWTof01WBxuj[-:WDWCxuoft7jtof9Zj[t6azRjWBaf"
-                },
-                "Backdrop": {
-                    "6e68516bb32b8e28c7e5d313d40dece1": "WbM@it_3%MWBfQt7~qofWBt7ayofofofWBM{t7xu-;t7xuRjayof"
-                },
                 "Primary": {
-                    "01accfb8b134e3b1be9c6c69082e3943": "eTM5t-r^^i-pIV~BxZ-n%2WB5PRj%0j[xtB+NG%1ay%J?Exat5xa%K"
+                    "fc431effa92d9ed82726f1b24dac7da1": "eLCsEXIBI:?FwJ_NV@RPozWo5sxtV@EMX8rvx[SxVts:-oxat6oIae",
+                    "3eb35c3b974cde69b732ca987cd51cad": "eLCsEXIBI:?FwJ_NV@RPozWo5sxtV@EMS#rvx[SxVts:-oxat6oIae"
                 }
             },
             "LocationType": "FileSystem",
-            "MediaType": "Audio"
-        },
-        {
-            "Name": "Majestic",
-            "ServerId": "95b6814630534e469deb4d12d8f242fc",
-            "Id": "52f50d0155865dad417a5767e1771058",
-            "HasLyrics": true,
-            "Container": "flac",
-            "PremiereDate": "2015-10-09T00:00:00.0000000Z",
-            "ChannelId": null,
-            "RunTimeTicks": 2445046710,
-            "ProductionYear": 2015,
-            "IndexNumber": 12,
-            "ParentIndexNumber": 1,
-            "IsFolder": false,
-            "Type": "Audio",
-            "ParentLogoItemId": "e90e0ac82c6f6e17366e9359993ebeb7",
-            "ParentBackdropItemId": "e90e0ac82c6f6e17366e9359993ebeb7",
-            "ParentBackdropImageTags": ["6f0bc326ed0d338a69dfacf9d5d5728a"],
-            "UserData": {
-                "PlaybackPositionTicks": 0,
-                "PlayCount": 6,
-                "IsFavorite": false,
-                "LastPlayedDate": "2026-04-21T05:06:06.7197397Z",
-                "Played": true,
-                "Key": "Frankmusik-For You-0001-0012Majestic",
-                "ItemId": "00000000000000000000000000000000"
-            },
-            "Artists": ["Frankmusik"],
-            "ArtistItems": [
-                {
-                    "Name": "Frankmusik",
-                    "Id": "e90e0ac82c6f6e17366e9359993ebeb7"
-                }
-            ],
-            "Album": "For You",
-            "AlbumId": "6adcf287fdb7257695aad873043c0d0b",
-            "AlbumPrimaryImageTag": "2b98fceebb056eb1087a5a91e4b1d0c6",
-            "AlbumArtist": "Frankmusik",
-            "AlbumArtists": [
-                {
-                    "Name": "Frankmusik",
-                    "Id": "e90e0ac82c6f6e17366e9359993ebeb7"
-                }
-            ],
-            "ImageTags": {},
-            "BackdropImageTags": [],
-            "ParentLogoImageTag": "c0ac453ee67755c2b502647d948ec528",
-            "ImageBlurHashes": {
-                "Logo": {
-                    "c0ac453ee67755c2b502647d948ec528": "O~R1|~ofW.ofW.ofbGxajtfQfQa|fQfQ.ma{n+a|n+a|ja"
-                },
-                "Backdrop": {
-                    "6f0bc326ed0d338a69dfacf9d5d5728a": "WmI5GJIU%MxuIUoM~qWBbbtRM{WBtRkBWBt7WBWBt7j[t7jsofjt"
-                },
-                "Primary": {
-                    "2b98fceebb056eb1087a5a91e4b1d0c6": "e86@~FIV0J~XozxaNGbd-;ITIpt7xCIUozRit7WYNG%LM|ofxaWAWC"
-                }
-            },
-            "LocationType": "FileSystem",
-            "MediaType": "Audio"
+            "MediaType": "Audio",
+            "NormalizationGain": -12.9
         }
     ],
     "TotalRecordCount": 5,
