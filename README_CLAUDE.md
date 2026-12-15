@@ -38,23 +38,23 @@
 | `USERNAME`                       | `str`              |                                | Jellyfin 用户名          |
 | `PASSWORD`                       | `str`              |                                | Jellyfin 密码            |
 | `PLAYBACK_REPORTING_DB`          | `str`              |                                | 播放记录数据库路径       |
-| `IS_PUBLIC`                      | `bool`             | `False`                        | 是否允许公开访问播放列表 |
-| `ALL_TIME_REPLAY`                | `bool`             | `True`                         | 生成全时段回忆           |
+| `IS_PUBLIC`                      | `bool`             | `false`                        | 是否允许公开访问播放列表 |
+| `ALL_TIME_REPLAY`                | `bool`             | `true`                         | 生成全时段回忆           |
 | `ALL_TIME_REPLAY_LIMIT`          | `int`              | `100`                          | 全时段回忆数量限制       |
 | `ALL_TIME_REPLAY_TITLE_TEMPLATE` | `str`              | `'Replay All Time'`            | 全时段回忆标题模板       |
-| `YEAR_REPLAY`                    | `bool`             | `True`                         | 生成年度回忆             |
+| `YEAR_REPLAY`                    | `bool`             | `true`                         | 生成年度回忆             |
 | `YEAR_REPLAY_LIMIT`              | `int`              | `100`                          | 年度回忆数量限制         |
 | `YEAR_REPLAY_YEAR_FORMAT`        | `str` (`strftime`) | `'%Y'`                         | 年度回忆年格式           |
 | `YEAR_REPLAY_TITLE_TEMPLATE`     | `str`              | `'Replay {year}'`              | 年回忆标题模板           |
-| `HALF_REPLAY`                    | `bool`             | `True`                         | 生成半年回忆             |
+| `HALF_REPLAY`                    | `bool`             | `false`                         | 生成半年回忆             |
 | `HALF_REPLAY_LIMIT`              | `int`              | `75`                           | 半年回忆数量限制         |
 | `HALF_REPLAY_YEAR_FORMAT`        | `str` (`strftime`) | `'%Y'`                         | 半年回忆年格式           |
 | `HALF_REPLAY_TITLE_TEMPLATE`     | `str`              | `'Replay {year} H{half}'`      | 半年回忆标题模板         |
-| `QUARTER_REPLAY`                 | `bool`             | `True`                         | 生成季度回忆             |
+| `QUARTER_REPLAY`                 | `bool`             | `false`                         | 生成季度回忆             |
 | `QUARTER_REPLAY_LIMIT`           | `int`              | `50`                           | 季度回忆数量限制         |
 | `QUARTER_REPLAY_YEAR_FORMAT`     | `str` (`strftime`) | `'%Y'`                         | 季度回忆年格式           |
 | `QUARTER_REPLAY_TITLE_TEMPLATE`  | `str`              | `'Replay {year} Q{quarter}'`   | 季度回忆标题模板         |
-| `MONTH_REPLAY`                   | `bool`             | `True`                         | 生成月度回忆             |
+| `MONTH_REPLAY`                   | `bool`             | `false`                         | 生成月度回忆             |
 | `MONTH_REPLAY_LIMIT`             | `int`              | `25`                           | 月度回忆数量限制         |
 | `MONTH_REPLAY_YEAR_FORMAT`       | `str` (`strftime`) | `'%Y'`                         | 月度回忆年格式           |
 | `MONTH_REPLAY_TITLE_TEMPLATE`    | `str`              | `'Replay {year} M{month:02d}'` | 月度回忆标题模板         |

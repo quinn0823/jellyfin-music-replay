@@ -47,9 +47,9 @@ def _env_int(key: str, default: int = 0) -> int:
     return int(value)
 
 
-def _load_period_config(prefix: str, limit_default: int, template_default: str) -> PeriodConfig:
+def _load_period_config(prefix: str, enabled_default: bool, limit_default: int, template_default: str) -> PeriodConfig:
     return PeriodConfig(
-        enabled=_env_bool(f"{prefix}_REPLAY", default=True),
+        enabled=_env_bool(f"{prefix}_REPLAY", enabled_default),
         limit=_env_int(f"{prefix}_REPLAY_LIMIT", limit_default),
         year_format=_env(f"{prefix}_REPLAY_YEAR_FORMAT", "%Y"),
         title_template=_env(f"{prefix}_REPLAY_TITLE_TEMPLATE", template_default),
@@ -75,9 +75,9 @@ def load_config() -> Config:
         password=_env("PASSWORD"),
         playback_reporting_db=_env("PLAYBACK_REPORTING_DB"),
         is_public=_env_bool("IS_PUBLIC"),
-        all_time=_load_period_config("ALL_TIME", 100, "Replay All Time"),
-        year=_load_period_config("YEAR", 100, "Replay {year}"),
-        half=_load_period_config("HALF", 75, "Replay {year} H{half}"),
-        quarter=_load_period_config("QUARTER", 50, "Replay {year} Q{quarter}"),
-        month=_load_period_config("MONTH", 25, "Replay {year} M{month:02d}"),
+        all_time=_load_period_config("ALL_TIME", True, 100, "Replay All Time"),
+        year=_load_period_config("YEAR", True, 100, "Replay {year}"),
+        half=_load_period_config("HALF", False, 75, "Replay {year} H{half}"),
+        quarter=_load_period_config("QUARTER", False, 50, "Replay {year} Q{quarter}"),
+        month=_load_period_config("MONTH", False, 25, "Replay {year} M{month:02d}"),
     )
