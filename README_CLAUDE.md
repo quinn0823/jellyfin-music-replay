@@ -47,11 +47,11 @@
 | `YEAR_REPLAY_YEAR_FORMAT`        | `str` (`strftime`) | `'%Y'`                         | 年度回忆年格式           |
 | `YEAR_REPLAY_TITLE_TEMPLATE`     | `str`              | `'Replay {year}'`              | 年回忆标题模板           |
 | `HALF_REPLAY`                    | `bool`             | `True`                         | 生成半年回忆             |
-| `HALF_REPLAY_LIMIT`              | `int`              | `50`                           | 半年回忆数量限制         |
+| `HALF_REPLAY_LIMIT`              | `int`              | `75`                           | 半年回忆数量限制         |
 | `HALF_REPLAY_YEAR_FORMAT`        | `str` (`strftime`) | `'%Y'`                         | 半年回忆年格式           |
 | `HALF_REPLAY_TITLE_TEMPLATE`     | `str`              | `'Replay {year} H{half}'`      | 半年回忆标题模板         |
 | `QUARTER_REPLAY`                 | `bool`             | `True`                         | 生成季度回忆             |
-| `QUARTER_REPLAY_LIMIT`           | `int`              | `25`                           | 季度回忆数量限制         |
+| `QUARTER_REPLAY_LIMIT`           | `int`              | `50`                           | 季度回忆数量限制         |
 | `QUARTER_REPLAY_YEAR_FORMAT`     | `str` (`strftime`) | `'%Y'`                         | 季度回忆年格式           |
 | `QUARTER_REPLAY_TITLE_TEMPLATE`  | `str`              | `'Replay {year} Q{quarter}'`   | 季度回忆标题模板         |
 | `MONTH_REPLAY`                   | `bool`             | `True`                         | 生成月度回忆             |
