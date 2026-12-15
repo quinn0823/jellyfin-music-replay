@@ -5,7 +5,7 @@ from jellyfin_music_replay.matching import build_jellyfin_index, resolve_periods
 from jellyfin_music_replay.periods import aggregate_by_periods
 
 MEDIA_BROWSER_CLIENT = "Jellyfin Music Replay"
-VERSION = "0.1.0"
+VERSION = "0.3.0"
 
 
 def main() -> None:
