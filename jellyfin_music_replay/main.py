@@ -67,12 +67,12 @@ def main() -> None:
         }
 
         if period.name in playlist_name_to_id:
-            # client.update_playlist(playlist_name_to_id[period.name], body)
+            client.update_playlist(playlist_name_to_id[period.name], body)
             missing_count = len(period.items) - len(period.resolved_ids)
             missing_text = f", -{missing_count} items" if missing_count else ""
             print(f"Updated playlist: {period.name} ({len(period.resolved_ids)} items{missing_text})")
         else:
-            # client.create_playlist(body)
+            client.create_playlist(body)
             missing_count = len(period.items) - len(period.resolved_ids)
             missing_text = f", -{missing_count} items" if missing_count else ""
             print(f"Created playlist: {period.name} ({len(period.resolved_ids)} items{missing_text})")
