@@ -28,7 +28,6 @@ jellyfin_music_replay/
     __init__.py          # __version__
     __main__.py          # Entry point: python -m jellyfin_music_replay
     config.py            # Env vars, .device_id, dataclasses
-    parser.py            # ItemName parsing (rightmost () algorithm)
     database.py          # SQLite reads (raw rows, no aggregation)
     client.py            # Jellyfin REST API (requests.Session)
     periods.py           # Period definition, aggregation, playlist name generation
@@ -38,17 +37,19 @@ jellyfin_music_replay/
 ### Data Flow
 
 ```
+Jellyfin API (Audio items)
+  -> Build ItemName index from AlbumArtists, Name, and Album
 SQLite DB (PlaybackActivity table)
-  -> Parse ItemName into (AlbumArtist, Name, Album)
-  -> Match against Jellyfin Audio items via API
+  -> Aggregate by period
+  -> Resolve each ItemName against the index
   -> Generate ranked playlists per period
   -> Create/update playlists in Jellyfin via API
 ```
 
 ### Key Design Decisions
 
-- **ItemName, not ItemId**: Songs are matched by `ItemName` from the playback DB (format: `{AlbumArtist} - {Name} ({Album})`), parsed to extract three fields, then matched against Jellyfin's `Name`, `Album`, and `AlbumArtist` fields to find the correct `Id`.
-- **Rightmost `()` pair is the Album**: ItemName parsing treats the rightmost matched pair of parentheses as the album name, everything after ` - ` and before that album as the track name, and everything before ` - ` as the album artist.
+- **ItemName, not ItemId**: Songs are matched by the exact `ItemName` from the playback DB (format: `{AlbumArtists} - {Name} ({Album})`), using Jellyfin's `AlbumArtists`, `Name`, and `Album` fields to build the lookup index.
+- **Duplicate lookup keys**: Prefer the item with the lower disc number (`ParentIndexNumber`), then the lower track number (`IndexNumber`).
 - **Play duration, not play count**: Ranking is by total `PlayDuration` (seconds), not number of plays.
 - **Username/password auth** (not API key): API key-based auth can't update/delete playlists, so the app authenticates by username/password to obtain an access token.
 - **`database.py` returns raw rows, `periods.py` does aggregation**: Clean separation — DB layer is unaware of period logic, period logic is unaware of DB.
