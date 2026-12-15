@@ -54,16 +54,7 @@
 
 ## 流程
 
-### 统计数据
-
-统计每首歌的各个周期内播放总时长（**注意**！不是次数），创建排名列表。
-
-1. 从 `{PLAYBACK_REPORTING_DB}` (SQLite) 读取 `PlaybackActivity` 表。
-    - 数据表结构示例： @samples/playback_reporting.PlaybackActivity.json 。
-2. 筛选 `ItemType` 为 `Audio` 的项目。
-3. 以 `ItemName`（**注意**！不是 `ItemId`）为单位，根据 `DateCreated`（单次播放记录创建日期）和 `PlayDuration`（单位：秒），按配置的启用周期和数量限制，分别统计各个周期内播放总时长排行前 `{LIMIT}` 名，降序排列。
-
-### 登录用户
+### 1. 登录用户
 
 API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用户名和密码登录。
 
@@ -87,26 +78,11 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
 
 此后所有请求，需携带 `MediaBrowser Client="{MEDIA_BROWSER_CLIENT}", Device="{DEVICE}", DeviceId="{device_id}", Version="{VERSION}", Token="{access_token}"` (`snake` 写法的 `AccessToken`) 鉴权请求头。
 
-### 解析项目
+### 2. 构建索引
 
-处理每个周期排行列表，从数据库的 `ItemName` 映射到 Jellyfin 的项目 `Id`。
+预构建 Jellyfin 的项目 `Id` 和播放记录数据库 `ItemName` 之间的索引。
 
-1. 从 `ItemName` 匹配信息，结构为 `{专辑艺人} - {名称} ({专辑名称})`
-    - **注意**！括号对匹配。最右侧的一对完整 `()` 内为专辑名称；`-` 的两侧分别为专辑艺人和名称。
-    - 匹配示例：
-        - `ItemName` = `Charlie Puth - Attention (Voicenotes)`：
-            - `专辑艺人` = `Charlie Puth`
-            - `名称` = `Attention`
-            - `专辑名称` = `Voicenotes`
-        - `Various Artists - Futile Devices (Doveman Remix) (Call Me By Your Name (Original Motion Picture Soundtrack))`：
-            - `专辑艺人` = `Various Artists`
-            - `名称` = `Futile Devices (Doveman Remix)`
-            - `专辑名称` = `Call Me By Your Name (Original Motion Picture Soundtrack)`
-        - `Glee Cast - Hello (Glee Cast Version) [feat. Jonathan Groff] (Glee: The Music, The Complete Season One)`：
-            - `专辑艺人` = `Glee Cast`
-            - `名称` = `Hello (Glee Cast Version) [feat. Jonathan Groff]`
-            - `专辑名称` = `Glee: The Music, The Complete Season One`
-2. 使用 API 获取用户所有音乐。
+1. 使用 API 获取用户所有音乐。
     - Curl 示例：
         ```bash
         curl -X 'GET' \
@@ -115,13 +91,64 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
           -H 'Authorization: MediaBrowser Client="${MEDIA_BROWSER_CLIENT}", Device="${DEVICE}", DeviceId="${device_id}", Version="${VERSION}", Token="${access_token}"'
         ```
     - 响应示例： @samples/response_items_audio.json 。
-3. 通过 `Name`、`Album`、`AlbumArtist`（**注意**！是专辑艺人而不是艺人）获取项目 `Id`。
-    - 错误处理：移除没有找到的项目，并控制台警告。允许数量减少或少于 {LIMIT}。
-4. 输出每个周期的项目 `id` 列表。
+2. `AlbumArtists`（**注意**！是专辑艺人列表）、`Name` 和 `Album` 组合成键，嵌套字典包含 `Id`、`IndexNumber`（曲目编号）和 `ParentIndexNumber`（光盘编号）。
+    - 规则：
+        - `ItemName`：结构为 `{AlbumArtists} - {Name} ({Album})`。
+        - `AlbumArtists`：有多项时，用无空格英文逗号 `,` 依次连接。
+        - 去重：当键重复时，`ParentIndexNumber`（光盘编号）小者优先；无法过滤，`IndexNumber`（曲目编号）小者优先。（重复只会发生在同专辑内。一般更前面的是主要曲目，后续的是从名称和专辑艺人上无法区分的合作 / 混音 / 不插电版。）
+    - 示例：
+        ```json
+        [
+            {
+                "Name": "Burning Down",
+                "Id": "3afa90ef44405f4b73f17c9c77e7181c",
+                "IndexNumber": 1,
+                "ParentIndexNumber": 1,
+                "ArtistItems": [
+                    {
+                        "Name": "Alex Warren",
+                        "Id": "f5432f63022825c9963ab070bcc51269"
+                    },
+                    {
+                        "Name": "Joe Jonas",
+                        "Id": "936ae6647a98aee7a360d21418b10739"
+                    }
+                ],
+                "Album": "Burning Down",
+            }
+        ]
+        ```
+        ->
+        ```json
+        {
+            "Alex Warren,Joe Jonas - Burning Down (Burning Down)": {
+                "id": "3afa90ef44405f4b73f17c9c77e7181c",
+                "index_number": 1,
+                "parent_index_number": 1,
+            }
+        }
+        ```
 
-### 提交列表
+### 3. 统计数据
 
-使用项目 `id`，逐周期构建播放列表并更新至 Jellyfin。
+统计每首歌的各个周期内播放总时长（**注意**！不是次数），创建排名列表。
+
+1. 从 `{PLAYBACK_REPORTING_DB}` (SQLite) 读取 `PlaybackActivity` 表。
+    - 数据表结构示例： @samples/playback_reporting.PlaybackActivity.json 。
+2. 筛选 `ItemType` 为 `Audio` 的项目。
+3. 以 `ItemName`（**注意**！不是 `ItemId`）为单位，根据 `DateCreated`（播放记录创建日期）和 `PlayDuration`（单位：秒），按配置的启用周期和数量限制，分别统计各个周期内播放总时长排行前 `{LIMIT}` 名，降序排列。
+
+### 4. 匹配 ID
+
+通过 `ItemName`，从流程 2 的索引，获取项目 `Id`。
+
+1. 通过 `ItemName` 获取项目 `Id`。
+    - 错误处理：移除没有找到的项目，并控制台警告（同一 `ItemName` 只警告一次）。不补充项目，允许数量少于 {LIMIT}。
+2. 输出每个周期的项目 `id` 列表。
+
+### 5. 提交列表
+
+使用项目 `id`，逐周期构建请求体并更新至 Jellyfin。
 
 1. 使用 API 获取用户所有播放列表。
     - Curl 示例：
