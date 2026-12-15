@@ -1,6 +1,7 @@
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime
+from typing import Callable
 
 from jellyfin_music_replay.config import Config, PeriodConfig
 
@@ -14,16 +15,24 @@ class Period:
     resolved_ids: list[str] = field(default_factory=list)
 
 
-def _year_key(dt: datetime) -> tuple[int]:
+def _all_time_key(_: datetime) -> tuple[int, ...]:
+    return ()
+
+
+def _year_key(dt: datetime) -> tuple[int, ...]:
     return (dt.year,)
 
 
-def _half_key(dt: datetime) -> tuple[int, int]:
+def _half_key(dt: datetime) -> tuple[int, ...]:
     return (dt.year, (dt.month - 1) // 6 + 1)
 
 
-def _quarter_key(dt: datetime) -> tuple[int, int]:
+def _quarter_key(dt: datetime) -> tuple[int, ...]:
     return (dt.year, (dt.month - 1) // 3 + 1)
+
+
+def _month_key(dt: datetime) -> tuple[int, ...]:
+    return (dt.year, dt.month)
 
 
 def _format_period_name(
@@ -32,6 +41,9 @@ def _format_period_name(
     year_format: str,
     title_template: str,
 ) -> str:
+    if period_type == "all_time":
+        return title_template.format()
+
     year_str = datetime(key[0], 1, 1).strftime(year_format)
     if period_type == "year":
         return title_template.format(year=year_str)
@@ -39,12 +51,14 @@ def _format_period_name(
         return title_template.format(year=year_str, half=key[1])
     elif period_type == "quarter":
         return title_template.format(year=year_str, quarter=key[1])
+    elif period_type == "month":
+        return title_template.format(year=year_str, month=key[1])
 
 
 def _build_periods(
     playbacks: list[tuple[str, str, int]],
     period_type: str,
-    key_fn,
+    key_fn: Callable[[datetime], tuple[int, ...]],
     pc: PeriodConfig,
 ) -> list[Period]:
     if not pc.enabled:
@@ -82,7 +96,9 @@ def aggregate_by_periods(
     config: Config,
 ) -> list[Period]:
     periods: list[Period] = []
+    periods.extend(_build_periods(playbacks, "all_time", _all_time_key, config.all_time))
     periods.extend(_build_periods(playbacks, "year", _year_key, config.year))
     periods.extend(_build_periods(playbacks, "half", _half_key, config.half))
     periods.extend(_build_periods(playbacks, "quarter", _quarter_key, config.quarter))
+    periods.extend(_build_periods(playbacks, "month", _month_key, config.month))
     return periods

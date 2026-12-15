@@ -5,7 +5,7 @@
 ## 声明
 
 - 文内伪变量引用使用 Python f-string 格式 `{foo}` 表示；Curl 示例 Bash 代码块内用 `${bar}` 表示。
-    - 例外：`YEAR_REPLAY_TITLE_TEMPLATE`、`HALF_REPLAY_TITLE_TEMPLATE` 和 `QUARTER_REPLAY_TITLE_TEMPLATE` 内的 `{foo}` 为占位符，是传入的实际内容。
+    - 例外：各 `*_REPLAY_TITLE_TEMPLATE` 内的 `{foo}` 为占位符，是传入的实际内容。
 - Curl Bash 脚本仅展示请求内容，实际代码可以使用 Requests 库等方式。
 - 本文涉及 Python、SQLite、Jellyfin API 等多种变量格式。实际代码变量名统一使用 Python 惯例的 `snake` 或 `constant` 格式。
 - 虽本文用中文书写，但用户前端展示内容需使用英文。
@@ -31,26 +31,33 @@
 
 环境变量或存储于 `.env`。有默认值的为可选配置项，允许此环境变量为空或不存在；`{}` 为占位符，用于程序自动生成。
 
-| 变量名                          | 类型               | 默认值                       | 说明                     |
-| ------------------------------- | ------------------ | ---------------------------- | ------------------------ |
-| `DEVICE`                        | `str`              | `'Python'`                   | 设备名（鉴权请求头用）   |
-| `URL`                           | `str`              |                              | Jellyfin URL             |
-| `USERNAME`                      | `str`              |                              | Jellyfin 用户名          |
-| `PASSWORD`                      | `str`              |                              | Jellyfin 密码            |
-| `PLAYBACK_REPORTING_DB`         | `str`              |                              | 播放记录数据库路径       |
-| `IS_PUBLIC`                     | `bool`             | `False`                      | 是否允许公开访问播放列表 |
-| `YEAR_REPLAY`                   | `bool`             | `True`                       | 是否生成年回忆           |
-| `YEAR_REPLAY_LIMIT`             | `int`              | `100`                        | 年回忆数量限制           |
-| `YEAR_REPLAY_YEAR_FORMAT`       | `str` (`strftime`) | `'%Y'`                       | 年回忆年格式             |
-| `YEAR_REPLAY_TITLE_TEMPLATE`    | `str`              | `'Replay {year}'`            | 年回忆标题模板           |
-| `HALF_REPLAY`                   | `bool`             | `True`                       | 是否生成半年回忆         |
-| `HALF_REPLAY_LIMIT`             | `int`              | `50`                         | 半年回忆数量限制         |
-| `HALF_REPLAY_YEAR_FORMAT`       | `str` (`strftime`) | `'%Y'`                       | 半年回忆年格式           |
-| `HALF_REPLAY_TITLE_TEMPLATE`    | `str`              | `'Replay {year} H{half}'`    | 半年回忆标题模板         |
-| `QUARTER_REPLAY`                | `bool`             | `True`                       | 是否生成季度回忆         |
-| `QUARTER_REPLAY_LIMIT`          | `int`              | `25`                         | 季度回忆数量限制         |
-| `QUARTER_REPLAY_YEAR_FORMAT`    | `str` (`strftime`) | `'%Y'`                       | 季度回忆年格式           |
-| `QUARTER_REPLAY_TITLE_TEMPLATE` | `str`              | `'Replay {year} Q{quarter}'` | 季度回忆标题模板         |
+| 变量名                           | 类型               | 默认值                         | 说明                     |
+| -------------------------------- | ------------------ | ------------------------------ | ------------------------ |
+| `DEVICE`                         | `str`              | `'Python'`                     | 设备名（鉴权请求头用）   |
+| `URL`                            | `str`              |                                | Jellyfin URL             |
+| `USERNAME`                       | `str`              |                                | Jellyfin 用户名          |
+| `PASSWORD`                       | `str`              |                                | Jellyfin 密码            |
+| `PLAYBACK_REPORTING_DB`          | `str`              |                                | 播放记录数据库路径       |
+| `IS_PUBLIC`                      | `bool`             | `False`                        | 是否允许公开访问播放列表 |
+| `ALL_TIME_REPLAY`                | `bool`             | `True`                         | 生成全时段回忆           |
+| `ALL_TIME_REPLAY_LIMIT`          | `int`              | `100`                          | 全时段回忆数量限制       |
+| `ALL_TIME_REPLAY_TITLE_TEMPLATE` | `str`              | `'Replay All Time'`            | 全时段回忆标题模板       |
+| `YEAR_REPLAY`                    | `bool`             | `True`                         | 生成年度回忆             |
+| `YEAR_REPLAY_LIMIT`              | `int`              | `100`                          | 年度回忆数量限制         |
+| `YEAR_REPLAY_YEAR_FORMAT`        | `str` (`strftime`) | `'%Y'`                         | 年度回忆年格式           |
+| `YEAR_REPLAY_TITLE_TEMPLATE`     | `str`              | `'Replay {year}'`              | 年回忆标题模板           |
+| `HALF_REPLAY`                    | `bool`             | `True`                         | 生成半年回忆             |
+| `HALF_REPLAY_LIMIT`              | `int`              | `50`                           | 半年回忆数量限制         |
+| `HALF_REPLAY_YEAR_FORMAT`        | `str` (`strftime`) | `'%Y'`                         | 半年回忆年格式           |
+| `HALF_REPLAY_TITLE_TEMPLATE`     | `str`              | `'Replay {year} H{half}'`      | 半年回忆标题模板         |
+| `QUARTER_REPLAY`                 | `bool`             | `True`                         | 生成季度回忆             |
+| `QUARTER_REPLAY_LIMIT`           | `int`              | `25`                           | 季度回忆数量限制         |
+| `QUARTER_REPLAY_YEAR_FORMAT`     | `str` (`strftime`) | `'%Y'`                         | 季度回忆年格式           |
+| `QUARTER_REPLAY_TITLE_TEMPLATE`  | `str`              | `'Replay {year} Q{quarter}'`   | 季度回忆标题模板         |
+| `MONTH_REPLAY`                   | `bool`             | `True`                         | 生成月度回忆             |
+| `MONTH_REPLAY_LIMIT`             | `int`              | `25`                           | 月度回忆数量限制         |
+| `MONTH_REPLAY_YEAR_FORMAT`       | `str` (`strftime`) | `'%Y'`                         | 月度回忆年格式           |
+| `MONTH_REPLAY_TITLE_TEMPLATE`    | `str`              | `'Replay {year} M{month:02d}'` | 月度回忆标题模板         |
 
 ## 流程
 
@@ -131,7 +138,7 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
 
 ### 3. 统计数据
 
-统计每首歌的各个周期内播放总时长（**注意**！不是次数），创建排名列表。
+统计每首歌的各个周期内播放总时长（**注意**！不是次数），创建排名列表。全时段回忆把所有日期的记录合并成一个周期；其他周期按自然时间边界分组。
 
 1. 从 `{PLAYBACK_REPORTING_DB}` (SQLite) 读取 `PlaybackActivity` 表。
     - 数据表结构示例： @samples/playback_reporting.PlaybackActivity.json 。
@@ -222,20 +229,27 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
   | `2` | 4 月 - 6 月 |
   | `3` | 7 月 - 9 月 |
   | `4` | 10 月 - 12 月 |
+- 月：自然月（按年和月份区分）
 
 ### 占位符
 
-| 占位符      | 类型  | 取值范围           | 示例                                                             | 说明                                     |
-| ----------- | ----- | ------------------ | ---------------------------------------------------------------- | ---------------------------------------- |
-| `{year}`    | `int` | `r'\d{2}(\d{2})?'` | `2025` (`YEAR_FORMAT` == `'%Y'`)、`25` (`YEAR_FORMAT` == `'%y'`) | 各周期使用相同的年占位符，但格式独立配置 |
+| 占位符      | 类型  | 取值范围           | 示例                                                                 | 说明                                     |
+| ----------- | ----- | ------------------ | -------------------------------------------------------------------- | ---------------------------------------- |
+| `{year}`    | `int` | `r'\d{2}(\d{2})?'` | `2025` (`*_YEAR_FORMAT` == `'%Y'`)、`25` (`*_YEAR_FORMAT` == `'%y'`) | 各周期使用相同的年占位符，但格式独立配置 |
 | `{half}`    | `int` | in `[1, 2]`        |
 | `{quarter}` | `int` | in `[1, 2, 3, 4]`  |
+| `{month}`   | `int` | in `[1, 12]`       | 使用 `{month:02d}` 可将月份补齐为两位                                |
+
+全时段标题模板没有占位符；年月类模板均使用独立配置的年格式。
 
 ### 名称配置示例
 
 区别于默认值，这里展示了一套名称配置搭配。示例中所有配置应能在同一组中出现。
 
-- 年：
+- 历年：
+    - `ALL_TIME_REPLAY_TITLE_TEMPLATE` = `'Replay All Time'`
+    - 仅生成一张合并所有年份播放记录的榜单。
+- 年度：
     - `YEAR_REPLAY_YEAR_FORMAT` = `'%Y'`
     - `YEAR_REPLAY_TITLE_TEMPLATE` = `'Replay {year}'`
     - 播放列表名称：
@@ -260,4 +274,13 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
         Replay Q3 2025
         Replay Q4 2025
         Replay Q1 2026
+        ```
+- 月度：
+    - `MONTH_REPLAY_YEAR_FORMAT` = `'%Y'`
+    - `MONTH_REPLAY_TITLE_TEMPLATE` = `'Replay {year}-{month:02d}'`
+    - 播放列表名称：
+        ```text
+        Replay 2025-01
+        Replay 2025-02
+        Replay 2025-03
         ```

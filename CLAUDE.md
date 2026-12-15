@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 Jellyfin Music Replay — 从 Jellyfin 播放统计生成音乐回忆播放列表（类似 Spotify Wrapped / Apple Music Replay）。
-Reads playback history from a SQLite database (Playback Reporting plugin), ranks songs by total play duration per period (year/half/quarter), then creates/updates playlists in Jellyfin via its REST API.
+Reads playback history from a SQLite database (Playback Reporting plugin), ranks songs by total play duration for all time and per period (year/half/quarter/month), then creates/updates playlists in Jellyfin via its REST API.
 
 The full specification and workflow details are in `README_CLAUDE.md` (Chinese). Read that file first for any implementation work.
 
@@ -59,6 +59,7 @@ SQLite DB (PlaybackActivity table)
 ### API Auth Headers
 
 All Jellyfin API requests need:
+
 ```
 Authorization: MediaBrowser Client="{MEDIA_BROWSER_CLIENT}", Device="{DEVICE}", DeviceId="{device_id}", Version="{VERSION}", Token="{access_token}"
 ```
@@ -66,11 +67,12 @@ Authorization: MediaBrowser Client="{MEDIA_BROWSER_CLIENT}", Device="{DEVICE}", 
 ### Environment Variables
 
 See `.env.example` and `README_CLAUDE.md` for the full list. Key required vars:
+
 - `URL` — Jellyfin server URL
 - `USERNAME`, `PASSWORD` — Jellyfin credentials
 - `PLAYBACK_REPORTING_DB` — path to playback_reporting.db SQLite file
 
-Optional vars control period enable/disable, title templates, and year formatting per period type.
+Optional vars control all-time and period generation, playlist limits, title templates, and year formatting per period type.
 
 ### Local State
 

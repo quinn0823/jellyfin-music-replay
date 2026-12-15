@@ -22,9 +22,11 @@ class Config:
     password: str
     playback_reporting_db: str
     is_public: bool
+    all_time: PeriodConfig
     year: PeriodConfig
     half: PeriodConfig
     quarter: PeriodConfig
+    month: PeriodConfig
 
 
 def _env(key: str, default: str = "") -> str:
@@ -73,7 +75,9 @@ def load_config() -> Config:
         password=_env("PASSWORD"),
         playback_reporting_db=_env("PLAYBACK_REPORTING_DB"),
         is_public=_env_bool("IS_PUBLIC"),
+        all_time=_load_period_config("ALL_TIME", 100, "Replay All Time"),
         year=_load_period_config("YEAR", 100, "Replay {year}"),
         half=_load_period_config("HALF", 50, "Replay {year} H{half}"),
         quarter=_load_period_config("QUARTER", 25, "Replay {year} Q{quarter}"),
+        month=_load_period_config("MONTH", 25, "Replay {year} M{month:02d}"),
     )
