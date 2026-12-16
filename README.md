@@ -83,7 +83,7 @@ All settings are controlled via environment variables or a `.env` file in the pr
 
 ### Playlist Controls
 
-Each period type (all time, year, half-year, quarter, month) can be independently disabled and customized:
+Each period type (all-time, year, half-year, quarter, month) can be independently disabled and customized:
 
 | Variable                         | Default                    | Description                                         |
 | -------------------------------- | -------------------------- | --------------------------------------------------- |
@@ -114,18 +114,25 @@ Each period type (all time, year, half-year, quarter, month) can be independentl
 
 #### Template Placeholders
 
-- `{year}`: formatted according to `*_YEAR_FORMAT` (`%Y`, or `%y`)
+- `{year}`: formatted according to `*_YEAR_FORMAT`
 - `{half}`: `1` (Jan–Jun), `2` (Jul–Dec)
 - `{quarter}`: `1` (Jan–Mar), `2` (Apr–Jun), `3` (Jul–Sep), `4` (Oct–Dec)
-- `{month}`: formatted according to `MONTH_REPLAY_MONTH_FORMAT` (`%m`, `%b`, or `%B`)
+- `{month}`: formatted according to `MONTH_REPLAY_MONTH_FORMAT`
 
-#### Examples
+#### strftime Format Reference
 
-| Config                                                                    | Resulting Playlist Names                                                                |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Defaults                                                                  | `Replay All Time`, `Replay 2025`, `Replay 2025 H1`, `Replay 2025 Q1`, `Replay 2025 M01` |
-| `HALF_REPLAY_TITLE_TEMPLATE='Replay {year}H{half}'`                       | `Replay 25H1`, `Replay 25H2`                                                            |
-| `YEAR_REPLAY_YEAR_FORMAT='%y'`, `YEAR_REPLAY_TITLE_TEMPLATE='Top {year}'` | `Top 25`, `Top 26`                                                                      |
+[https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes)
+
+- Year
+    - `%Y`: 4-digit year (e.g., `2026`)
+    - `%y`: 2-digit year (e.g., `26`)
+- Month
+    - `%m`: 2-digit month (`01`, `02`, …, `12`)
+    - `%b`: abbreviated month name (`Jan`, `Feb`, …, `Dec`)
+    - `%B`: full month name (`January`, `February`, …, `December`)
+
+> [!NOTE]
+> `%b` and `%B` are not recommended; cannot be sorted chronologically.
 
 ## Copyright
 
