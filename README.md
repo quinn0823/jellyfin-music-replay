@@ -6,9 +6,10 @@ The tool reads your playback history from the Playback Reporting SQLite database
 
 ## Prerequisites and Compatibility
 
-- **[Jellyfin Server](https://jellyfin.org/)**: tested with `10.10.7`
-- **[Playback Reporting](https://github.com/jellyfin/jellyfin-plugin-playbackreporting) plugin**: tested with `16.0.0.0`
-- **[Python](https://www.python.org/)**: >= `3.10`
+- **[Jellyfin Server](https://jellyfin.org/)** with **[Playback Reporting](https://github.com/jellyfin/jellyfin-plugin-playbackreporting) plugin** — tested with:
+    - Jellyfin Server `10.10.7` with Playback Reporting `16.0.0.0`
+    - Jellyfin Server `12.4` with Playback Reporting `19.0.0.0`
+- **[Python](https://www.python.org/)** >= `3.10`
 - **[uv](https://docs.astral.sh/uv/)** (recommended) or pip
 
 ## Quick Start
