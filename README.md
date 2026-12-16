@@ -6,11 +6,16 @@ The tool reads your playback history from the Playback Reporting SQLite database
 
 ## Prerequisites and Compatibility
 
-- **[Jellyfin Server](https://jellyfin.org/)** with **[Playback Reporting](https://github.com/jellyfin/jellyfin-plugin-playbackreporting) plugin** — tested with:
-    - Jellyfin Server `10.10.7` with Playback Reporting `16.0.0.0`
-    - Jellyfin Server `12.4` with Playback Reporting `19.0.0.0`
+- **[Jellyfin Server](https://jellyfin.org/)** with **[Playback Reporting](https://github.com/jellyfin/jellyfin-plugin-playbackreporting) plugin**
 - **[Python](https://www.python.org/)** >= `3.10`
 - **[uv](https://docs.astral.sh/uv/)** (recommended) or pip
+
+The minimum compatible Jellyfin Server version is unknown. The following versions have been tested:
+
+| Jellyfin Server | Playback Reporting Plugin | Compatible |
+| --------------- | ------------------------- | ---------- |
+| `10.10.7`       | `16.0.0.0`                | ✅         |
+| `12.4`          | `19.0.0.0`                | ✅         |
 
 ## Quick Start
 
@@ -84,7 +89,7 @@ All settings are controlled via environment variables or a `.env` file in the pr
 
 ### Playlist Controls
 
-Each period type (all-time, year, half-year, quarter, month) can be independently disabled and customized:
+Each period type (all time, year, half-year, quarter, month) can be independently disabled and customized:
 
 | Variable                         | Default                    | Description                                         |
 | -------------------------------- | -------------------------- | --------------------------------------------------- |
