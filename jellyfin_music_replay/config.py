@@ -12,6 +12,7 @@ class PeriodConfig:
     limit: int
     year_format: str
     title_template: str
+    month_format: str = "%m"
 
 
 @dataclass(frozen=True)
@@ -47,12 +48,19 @@ def _env_int(key: str, default: int = 0) -> int:
     return int(value)
 
 
-def _load_period_config(prefix: str, enabled_default: bool, limit_default: int, template_default: str) -> PeriodConfig:
+def _load_period_config(
+    prefix: str,
+    enabled_default: bool,
+    limit_default: int,
+    template_default: str,
+    include_month_format: bool = False,
+) -> PeriodConfig:
     return PeriodConfig(
         enabled=_env_bool(f"{prefix}_REPLAY", enabled_default),
         limit=_env_int(f"{prefix}_REPLAY_LIMIT", limit_default),
         year_format=_env(f"{prefix}_REPLAY_YEAR_FORMAT", "%Y"),
         title_template=_env(f"{prefix}_REPLAY_TITLE_TEMPLATE", template_default),
+        month_format=_env(f"{prefix}_REPLAY_MONTH_FORMAT", "%m") if include_month_format else "%m",
     )
 
 
@@ -79,5 +87,5 @@ def load_config() -> Config:
         year=_load_period_config("YEAR", True, 100, "Replay {year}"),
         half=_load_period_config("HALF", False, 75, "Replay {year} H{half}"),
         quarter=_load_period_config("QUARTER", False, 50, "Replay {year} Q{quarter}"),
-        month=_load_period_config("MONTH", False, 25, "Replay {year} M{month:02d}"),
+        month=_load_period_config("MONTH", False, 25, "Replay {year} M{month}", include_month_format=True),
     )

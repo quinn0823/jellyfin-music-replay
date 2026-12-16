@@ -1,5 +1,6 @@
 import unittest
 from dataclasses import replace
+from datetime import datetime
 
 from jellyfin_music_replay.config import Config, PeriodConfig
 from jellyfin_music_replay.periods import aggregate_by_periods
@@ -9,12 +10,14 @@ def _period_config(
     limit: int,
     title_template: str,
     enabled: bool = True,
+    month_format: str = "%m",
 ) -> PeriodConfig:
     return PeriodConfig(
         enabled=enabled,
         limit=limit,
         year_format="%Y",
         title_template=title_template,
+        month_format=month_format,
     )
 
 
@@ -31,7 +34,7 @@ class AggregatePeriodsTests(unittest.TestCase):
             year=_period_config(100, "Year {year}", enabled=False),
             half=_period_config(50, "Half {year}-{half}", enabled=False),
             quarter=_period_config(25, "Quarter {year}-{quarter}", enabled=False),
-            month=_period_config(10, "Month {year}-{month:02d}"),
+            month=_period_config(10, "Month {year}-{month}"),
         )
 
     def test_all_time_combines_records_across_years_and_ranks_total_duration(self) -> None:
@@ -42,7 +45,7 @@ class AggregatePeriodsTests(unittest.TestCase):
         ]
         config = replace(
             self.config,
-            month=_period_config(10, "Month {year}-{month:02d}", enabled=False),
+            month=_period_config(10, "Month {year}-{month}", enabled=False),
         )
 
         periods = aggregate_by_periods(playbacks, config)
@@ -52,7 +55,7 @@ class AggregatePeriodsTests(unittest.TestCase):
             [("All Time", ["Song A", "Song B"])],
         )
 
-    def test_monthly_periods_are_separated_and_zero_padded(self) -> None:
+    def test_monthly_periods_are_separated_and_zero_padded_by_default(self) -> None:
         playbacks = [
             ("Song A", "2025-01-31T23:59:00", 20),
             ("Song B", "2025-02-01T00:00:00", 30),
@@ -79,7 +82,7 @@ class AggregatePeriodsTests(unittest.TestCase):
         )
         month_disabled = replace(
             self.config,
-            month=_period_config(10, "Month {year}-{month:02d}", enabled=False),
+            month=_period_config(10, "Month {year}-{month}", enabled=False),
         )
 
         self.assertEqual(
@@ -89,6 +92,27 @@ class AggregatePeriodsTests(unittest.TestCase):
         self.assertEqual(
             [period.name for period in aggregate_by_periods(playbacks, month_disabled)],
             ["All Time"],
+        )
+
+    def test_month_format_supports_strftime_directives(self) -> None:
+        playbacks = [
+            ("Song A", "2025-01-01T00:00:00", 10),
+            ("Song B", "2025-02-01T00:00:00", 10),
+        ]
+        config = replace(
+            self.config,
+            month=_period_config(10, "Month {year} {month}", month_format="%B"),
+        )
+
+        periods = aggregate_by_periods(playbacks, config)
+
+        self.assertEqual(
+            [period.name for period in periods],
+            [
+                "All Time",
+                f"Month 2025 {datetime(2025, 1, 1).strftime('%B')}",
+                f"Month 2025 {datetime(2025, 2, 1).strftime('%B')}",
+            ],
         )
 
 if __name__ == "__main__":

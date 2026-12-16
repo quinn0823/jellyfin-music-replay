@@ -39,6 +39,7 @@ def _format_period_name(
     period_type: str,
     key: tuple[int, ...],
     year_format: str,
+    month_format: str,
     title_template: str,
 ) -> str:
     if period_type == "all_time":
@@ -52,7 +53,8 @@ def _format_period_name(
     elif period_type == "quarter":
         return title_template.format(year=year_str, quarter=key[1])
     elif period_type == "month":
-        return title_template.format(year=year_str, month=key[1])
+        month_str = datetime(key[0], key[1], 1).strftime(month_format)
+        return title_template.format(year=year_str, month=month_str)
     raise ValueError(f"Unsupported period type: {period_type}")
 
 
@@ -81,7 +83,7 @@ def _build_periods(
     periods = []
     for key in sorted(by_period.keys()):
         ranked = sorted(by_period[key], key=lambda x: x[1], reverse=True)[: pc.limit]
-        name = _format_period_name(period_type, key, pc.year_format, pc.title_template)
+        name = _format_period_name(period_type, key, pc.year_format, pc.month_format, pc.title_template)
         periods.append(Period(
             period_type=period_type,
             key=key,
