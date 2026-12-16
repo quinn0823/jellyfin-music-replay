@@ -8,7 +8,7 @@ The tool reads your playback history from the Playback Reporting SQLite database
 
 - **[Jellyfin Server](https://jellyfin.org/)**: tested with `10.10.7`
 - **[Playback Reporting](https://github.com/jellyfin/jellyfin-plugin-playbackreporting) plugin**: tested with `16.0.0.0`
-- **[Python](https://www.python.org/)**: tested with `3.14`
+- **[Python](https://www.python.org/)**: >= `3.10`
 - **[uv](https://docs.astral.sh/uv/)** (recommended) or pip
 
 ## Quick Start
