@@ -63,29 +63,10 @@ cp .env.example .env
 python -m jellyfin_music_replay
 ```
 
-## Modes
+## Options
 
-### Standard
-
-Runs the complete workflow and submits playlist changes to Jellyfin:
-
-```bash
-uv run jellyfin-music-replay
-# Or:
-uv run -m jellyfin_music_replay
-```
-
-### Dry run
-
-Runs through playlist preparation and prints whether each playlist would be created or updated, without submitting changes:
-
-```bash
-uv run jellyfin-music-replay -n
-# Or:
-uv run jellyfin-music-replay --dry-run
-```
-
-<!-- ### Check -->
+- `-n`, `--dry-run`: Runs through playlist preparation without submitting changes.
+<!-- - `-c`, `--check`: -->
 
 ## Configuration
 
