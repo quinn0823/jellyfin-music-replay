@@ -94,6 +94,22 @@ class AggregatePeriodsTests(unittest.TestCase):
             ["All Time"],
         )
 
+    def test_zero_limit_is_unlimited(self) -> None:
+        playbacks = [
+            ("Song A", "2025-01-01T00:00:00", 30),
+            ("Song B", "2025-01-01T00:00:00", 20),
+            ("Song C", "2025-01-01T00:00:00", 10),
+        ]
+        config = replace(
+            self.config,
+            all_time=_period_config(0, "All Time"),
+            month=_period_config(10, "Month {year}-{month}", enabled=False),
+        )
+
+        periods = aggregate_by_periods(playbacks, config)
+
+        self.assertEqual(periods[0].items, ["Song A", "Song B", "Song C"])
+
     def test_month_format_supports_strftime_directives(self) -> None:
         playbacks = [
             ("Song A", "2025-01-01T00:00:00", 10),

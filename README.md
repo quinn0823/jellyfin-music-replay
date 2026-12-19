@@ -94,26 +94,26 @@ Each period type (all time, year, half-year, quarter, month) can be independentl
 | Variable                         | Default                    | Description                                         |
 | -------------------------------- | -------------------------- | --------------------------------------------------- |
 | `ALL_TIME_REPLAY`                | `true`                     | Generate all-time replay playlists                  |
-| `ALL_TIME_REPLAY_LIMIT`          | `100`                      | Max songs in the all-time replay                    |
+| `ALL_TIME_REPLAY_LIMIT`          | `100`                      | Max songs in the all-time replay (`0` = unlimited)  |
 | `ALL_TIME_REPLAY_TITLE_TEMPLATE` | `Replay All Time`          | All-time playlist name template                     |
 |                                  |                            |                                                     |
 | `YEAR_REPLAY`                    | `true`                     | Generate year replay playlists                      |
-| `YEAR_REPLAY_LIMIT`              | `100`                      | Max songs per year replay                           |
+| `YEAR_REPLAY_LIMIT`              | `100`                      | Max songs per year replay (`0` = unlimited)         |
 | `YEAR_REPLAY_YEAR_FORMAT`        | `%Y`                       | Year format in year playlist name (`strftime`)      |
 | `YEAR_REPLAY_TITLE_TEMPLATE`     | `Replay {year}`            | Year playlist name template                         |
 |                                  |                            |                                                     |
 | `HALF_REPLAY`                    | `false`                    | Generate half-year replay playlists                 |
-| `HALF_REPLAY_LIMIT`              | `75`                       | Max songs per half-year replay                      |
+| `HALF_REPLAY_LIMIT`              | `75`                       | Max songs per half-year replay (`0` = unlimited)    |
 | `HALF_REPLAY_YEAR_FORMAT`        | `%Y`                       | Year format in half-year playlist name (`strftime`) |
 | `HALF_REPLAY_TITLE_TEMPLATE`     | `Replay {year} H{half}`    | Half-year playlist name template                    |
 |                                  |                            |                                                     |
 | `QUARTER_REPLAY`                 | `false`                    | Generate quarter replay playlists                   |
-| `QUARTER_REPLAY_LIMIT`           | `50`                       | Max songs per quarter replay                        |
+| `QUARTER_REPLAY_LIMIT`           | `50`                       | Max songs per quarter replay (`0` = unlimited)      |
 | `QUARTER_REPLAY_YEAR_FORMAT`     | `%Y`                       | Year format in quarter playlist name (`strftime`)   |
 | `QUARTER_REPLAY_TITLE_TEMPLATE`  | `Replay {year} Q{quarter}` | Quarter playlist name template                      |
 |                                  |                            |                                                     |
 | `MONTH_REPLAY`                   | `false`                    | Generate month replay playlists                     |
-| `MONTH_REPLAY_LIMIT`             | `25`                       | Max songs per month replay                          |
+| `MONTH_REPLAY_LIMIT`             | `25`                       | Max songs per month replay (`0` = unlimited)        |
 | `MONTH_REPLAY_YEAR_FORMAT`       | `%Y`                       | Year format in month playlist name (`strftime`)     |
 | `MONTH_REPLAY_MONTH_FORMAT`      | `%m`                       | Month format in month playlist name (`strftime`)    |
 | `MONTH_REPLAY_TITLE_TEMPLATE`    | `Replay {year} M{month}`   | Month playlist name template                        |

@@ -82,7 +82,9 @@ def _build_periods(
     # Sort each period's items by duration descending, apply limit
     periods = []
     for key in sorted(by_period.keys()):
-        ranked = sorted(by_period[key], key=lambda x: x[1], reverse=True)[: pc.limit]
+        ranked = sorted(by_period[key], key=lambda x: x[1], reverse=True)
+        if pc.limit != 0:
+            ranked = ranked[: pc.limit]
         name = _format_period_name(period_type, key, pc.year_format, pc.month_format, pc.title_template)
         periods.append(Period(
             period_type=period_type,
