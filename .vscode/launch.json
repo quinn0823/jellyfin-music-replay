@@ -5,8 +5,14 @@
             "name": "Python Debbuger",
             "type": "debugpy",
             "request": "launch",
-            "program": "jellyfin_music_replay",
-            "console": "integratedTerminal"
+            "module": "jellyfin_music_replay"
+        },
+        {
+            "name": "Python Debbuger: Dry Run",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "jellyfin_music_replay",
+            "args": "--dry-run"
         }
     ]
 }
