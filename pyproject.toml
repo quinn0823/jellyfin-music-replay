@@ -15,3 +15,11 @@ dependencies = [
 
 [project.scripts]
 jellyfin-music-replay = "jellyfin_music_replay.main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.uv]
+default-groups = []
