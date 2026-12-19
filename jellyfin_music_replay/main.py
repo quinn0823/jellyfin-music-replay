@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from importlib.metadata import version
 
 from jellyfin_music_replay.args import parse_args
 from jellyfin_music_replay.client import JellyfinClient
@@ -8,8 +9,7 @@ from jellyfin_music_replay.matching import build_jellyfin_index, resolve_periods
 from jellyfin_music_replay.periods import aggregate_by_periods
 
 MEDIA_BROWSER_CLIENT = "Jellyfin Music Replay"
-VERSION = "0.3.0"
-
+VERSION = version('jellyfin-music-replay')
 
 def main(argv: Sequence[str] | None = None) -> None:
     args = parse_args(argv)
