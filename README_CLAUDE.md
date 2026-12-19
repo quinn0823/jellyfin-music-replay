@@ -34,9 +34,9 @@
 | 变量名                           | 类型               | 默认值                       | 说明                               |
 | -------------------------------- | ------------------ | ---------------------------- | ---------------------------------- |
 | `DEVICE`                         | `str`              | `'Python'`                   | 设备名（鉴权请求头用）             |
-| `URL`                            | `str`              |                              | Jellyfin URL                       |
-| `USERNAME`                       | `str`              |                              | Jellyfin 用户名                    |
-| `PASSWORD`                       | `str`              |                              | Jellyfin 密码                      |
+| `JELLYFIN_URL`                            | `str`              |                              | Jellyfin JELLYFIN_URL                       |
+| `JELLYFIN_USERNAME`                       | `str`              |                              | Jellyfin 用户名                    |
+| `JELLYFIN_PASSWORD`                       | `str`              |                              | Jellyfin 密码                      |
 | `PLAYBACK_REPORTING_DB`          | `str`              |                              | 播放记录数据库路径                 |
 | `IS_PUBLIC`                      | `bool`             | `false`                      | 是否允许公开访问播放列表           |
 | `ALL_TIME_REPLAY`                | `bool`             | `true`                       | 生成全时段回忆                     |
@@ -84,13 +84,13 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
     - Curl 示例：
         ```bash
         curl -X 'POST' \
-          '${URL}/Users/AuthenticateByName' \
+          '${JELLYFIN_URL}/Users/AuthenticateByName' \
           -H 'accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'Authorization: MediaBrowser Client="${MEDIA_BROWSER_CLIENT}", Device="${DEVICE}", DeviceId="${device_id}", Version="${VERSION}"' \
           -d '{
-          "Username": "${USERNAME}",
-          "Pw": "${PASSWORD}"
+          "Username": "${JELLYFIN_USERNAME}",
+          "Pw": "${JELLYFIN_PASSWORD}"
           }'
         ```
     - 响应示例： @samples/response_users_authenticatebyname.json 。
@@ -108,7 +108,7 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
     - Curl 示例：
         ```bash
         curl -X 'GET' \
-          '${URL}/Items?userId=${user_id}&recursive=true&includeItemTypes=Audio' \
+          '${JELLYFIN_URL}/Items?userId=${user_id}&recursive=true&includeItemTypes=Audio' \
           -H 'accept: application/json' \
           -H 'Authorization: MediaBrowser Client="${MEDIA_BROWSER_CLIENT}", Device="${DEVICE}", DeviceId="${device_id}", Version="${VERSION}", Token="${access_token}"'
         ```
@@ -176,7 +176,7 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
     - Curl 示例：
         ```bash
         curl -X 'GET' \
-          '${URL}/Items?userId=${user_id}&recursive=true&includeItemTypes=playlist' \
+          '${JELLYFIN_URL}/Items?userId=${user_id}&recursive=true&includeItemTypes=playlist' \
           -H 'accept: application/json' \
           -H 'Authorization: MediaBrowser Client="${MEDIA_BROWSER_CLIENT}", Device="${DEVICE}", DeviceId="${device_id}", Version="${VERSION}", Token="${access_token}"'
         ```
@@ -201,7 +201,7 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
             - Curl 示例：
                 ```bash
                 curl -X 'POST' \
-                  '${URL}/Playlists/${playlist_id}' \
+                  '${JELLYFIN_URL}/Playlists/${playlist_id}' \
                   -H 'accept: */*' \
                   -H 'Authorization: MediaBrowser Client="${MEDIA_BROWSER_CLIENT}", Device="${DEVICE}", DeviceId="${device_id}", Version="${VERSION}", Token="${access_token}"' \
                   -H 'Content-Type: application/json' \
@@ -212,7 +212,7 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
             - Curl 示例：
                 ```bash
                 curl -X 'POST' \
-                  '${URL}/Playlists' \
+                  '${JELLYFIN_URL}/Playlists' \
                   -H 'accept: application/json' \
                   -H 'Authorization: MediaBrowser Client="${MEDIA_BROWSER_CLIENT}", Device="${DEVICE}", DeviceId="${device_id}", Version="${VERSION}", Token="${access_token}"' \
                   -H 'Content-Type: application/json' \

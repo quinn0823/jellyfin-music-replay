@@ -74,13 +74,13 @@ def get_device_id() -> str:
 
 
 def load_config() -> Config:
-    load_dotenv(override=True)
+    load_dotenv()
 
     return Config(
         device=_env("DEVICE", "Python"),
-        url=_env("URL"),
-        username=_env("USERNAME"),
-        password=_env("PASSWORD"),
+        url=_env("JELLYFIN_URL"),
+        username=_env("JELLYFIN_USERNAME"),
+        password=_env("JELLYFIN_PASSWORD"),
         playback_reporting_db=_env("PLAYBACK_REPORTING_DB"),
         is_public=_env_bool("IS_PUBLIC"),
         all_time=_load_period_config("ALL_TIME", True, 100, "Replay All Time"),

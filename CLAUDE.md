@@ -68,8 +68,8 @@ Authorization: MediaBrowser Client="{MEDIA_BROWSER_CLIENT}", Device="{DEVICE}", 
 
 See `.env.example` and `README_CLAUDE.md` for the full list. Key required vars:
 
-- `URL` — Jellyfin server URL
-- `USERNAME`, `PASSWORD` — Jellyfin credentials
+- `JELLYFIN_URL` — Jellyfin URL
+- `JELLYFIN_USERNAME`, `JELLYFIN_PASSWORD` — Jellyfin credentials
 - `PLAYBACK_REPORTING_DB` — path to playback_reporting.db SQLite file
 
 Optional vars control all-time and period generation, playlist limits, title templates, and year formatting per period type.

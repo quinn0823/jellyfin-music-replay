@@ -31,7 +31,7 @@ uv sync
 
 # Configure
 cp .env.example .env
-# Edit .env with your Jellyfin server URL, credentials, and database path
+# Edit .env with your Jellyfin URL, credentials, and database path
 ```
 
 ```bash
@@ -51,7 +51,7 @@ pip install -r requirements.txt
 
 # Configure
 cp .env.example .env
-# Edit .env with your Jellyfin Server URL, credentials, and database path
+# Edit .env with your Jellyfin URL, credentials, and database path
 ```
 
 ```bash
@@ -91,9 +91,9 @@ All settings are controlled via environment variables or a `.env` file in the pr
 
 | Variable                | Description                         | Example                                                     |
 | ----------------------- | ----------------------------------- | ----------------------------------------------------------- |
-| `URL`                   | Jellyfin Server URL                 | `http://localhost:8096`                                     |
-| `USERNAME`              | Jellyfin username                   |
-| `PASSWORD`              | Jellyfin password                   |
+| `JELLYFIN_URL`                   | Jellyfin URL                 | `http://localhost:8096`                                     |
+| `JELLYFIN_USERNAME`              | Jellyfin username                   |
+| `JELLYFIN_PASSWORD`              | Jellyfin password                   |
 | `PLAYBACK_REPORTING_DB` | Path to the `playback_reporting.db` | `C:\ProgramData\Jellyfin\Server\data\playback_reporting.db` |
 
 ### Optional
