@@ -24,7 +24,6 @@ The minimum compatible Jellyfin Server version is unknown. The following version
 ```bash
 # Clone the repo
 git clone https://github.com/quinn0823/jellyfin-music-replay.git
-
 cd jellyfin-music-replay
 
 # Install dependencies
@@ -37,12 +36,6 @@ cp .env.example .env
 
 ```bash
 # Run
-uv run -m jellyfin_music_replay
-```
-
-Or use the installed script:
-
-```bash
 uv run jellyfin-music-replay
 ```
 
@@ -51,7 +44,6 @@ uv run jellyfin-music-replay
 ```bash
 # Clone the repo
 git clone https://github.com/quinn0823/jellyfin-music-replay.git
-
 cd jellyfin-music-replay
 
 # Install dependencies
@@ -66,6 +58,30 @@ cp .env.example .env
 # Run
 python -m jellyfin_music_replay
 ```
+
+## Modes
+
+### Standard
+
+Runs the complete workflow and submits playlist changes to Jellyfin:
+
+```bash
+uv run jellyfin-music-replay
+# Or:
+uv run -m jellyfin_music_replay
+```
+
+### Dry run
+
+Runs through playlist preparation and prints whether each playlist would be created or updated, without submitting changes:
+
+```bash
+uv run jellyfin-music-replay -n
+# Or:
+uv run jellyfin-music-replay --dry-run
+```
+
+<!-- ### Check -->
 
 ## Configuration
 

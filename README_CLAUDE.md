@@ -60,6 +60,20 @@
 | `MONTH_REPLAY_MONTH_FORMAT`      | `str` (`strftime`) | `'%m'`                       | 月度回忆月格式                     |
 | `MONTH_REPLAY_TITLE_TEMPLATE`    | `str`              | `'Replay {year} M{month}'`   | 月度回忆标题模板                   |
 
+## 模式
+
+### `app` — 标准
+
+执行下方完整流程。
+
+### `app -n`、`app --dry-run` — 演练
+
+正常执行流程到 5.2.1，5.2.2 模拟提交。
+
+### `app -c`、`app --check` — 检查
+
+<!-- 未完工。 -->
+
 ## 流程
 
 ### 1. 登录用户
@@ -182,7 +196,7 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
           "IsPublic": {IS_PUBLIC}
         }
         ```
-    2. 通过用户播放列表 API 响应中的 `Name` 字段，查找待处理的播放列表名称是否存在。
+    2. 通过用户播放列表 API 响应中的 `Name` 字段，查找待处理的播放列表名称是否存在。`--dry-run` 模式模拟提交，保留控制台输出，但注明 dry run。
         - 如果存在，带请求体更新播放列表。
             - Curl 示例：
                 ```bash

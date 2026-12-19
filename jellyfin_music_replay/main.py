@@ -1,3 +1,6 @@
+from collections.abc import Sequence
+
+from jellyfin_music_replay.args import parse_args
 from jellyfin_music_replay.client import JellyfinClient
 from jellyfin_music_replay.config import get_device_id, load_config
 from jellyfin_music_replay.database import get_audio_playbacks
@@ -8,7 +11,8 @@ MEDIA_BROWSER_CLIENT = "Jellyfin Music Replay"
 VERSION = "0.3.0"
 
 
-def main() -> None:
+def main(argv: Sequence[str] | None = None) -> None:
+    args = parse_args(argv)
     config = load_config()
     device_id = get_device_id()
 
@@ -67,12 +71,30 @@ def main() -> None:
         }
 
         if period.name in playlist_name_to_id:
-            client.update_playlist(playlist_name_to_id[period.name], body)
             missing_count = len(period.items) - len(period.resolved_ids)
             missing_text = f", -{missing_count} items" if missing_count else ""
-            print(f"Updated playlist: {period.name} ({len(period.resolved_ids)} items{missing_text})")
+            if args.dry_run:
+                print(
+                    f"[Dry run] Would update playlist: {period.name} "
+                    f"({len(period.resolved_ids)} items{missing_text})"
+                )
+            else:
+                client.update_playlist(playlist_name_to_id[period.name], body)
+                print(
+                    f"Updated playlist: {period.name} "
+                    f"({len(period.resolved_ids)} items{missing_text})"
+                )
         else:
-            client.create_playlist(body)
             missing_count = len(period.items) - len(period.resolved_ids)
             missing_text = f", -{missing_count} items" if missing_count else ""
-            print(f"Created playlist: {period.name} ({len(period.resolved_ids)} items{missing_text})")
+            if args.dry_run:
+                print(
+                    f"[Dry run] Would create playlist: {period.name} "
+                    f"({len(period.resolved_ids)} items{missing_text})"
+                )
+            else:
+                client.create_playlist(body)
+                print(
+                    f"Created playlist: {period.name} "
+                    f"({len(period.resolved_ids)} items{missing_text})"
+                )
