@@ -1,5 +1,4 @@
 import csv
-import os
 from pathlib import Path
 
 from jellyfin_music_replay.periods import Period
@@ -12,7 +11,7 @@ def write_unmatched_tsv(
     period: Period,
     directory: Path | str = Path.cwd(),
 ) -> Path:
-    output_path = Path(os.path.join(directory, UNMATCHED_TSV_FILENAME))
+    output_path = Path(directory) / UNMATCHED_TSV_FILENAME
     with output_path.open("w", newline="", encoding="utf-8") as tsv_file:
         writer = csv.writer(tsv_file, delimiter="\t")
         writer.writerow(["PlayTime", "PlayCount", "ItemName"])
