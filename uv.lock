@@ -178,13 +178,13 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "platformdirs" },
-    { name = "python-dotenv" },
-    { name = "requests" },
+    { name = "platformdirs", specifier = ">=3.0.0" },
+    { name = "python-dotenv", specifier = ">=1.0.0" },
+    { name = "requests", specifier = ">=2.32.0" },
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=9.2.0" }]
+dev = [{ name = "pytest", specifier = ">=8.0.0" }]
 
 [[package]]
 name = "packaging"
