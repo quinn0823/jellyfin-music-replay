@@ -8,11 +8,25 @@
             "module": "jellyfin_music_replay"
         },
         {
+            "name": "Python Debbuger: Help",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "jellyfin_music_replay",
+            "args": "--help"
+        },
+        {
             "name": "Python Debbuger: Dry Run",
             "type": "debugpy",
             "request": "launch",
             "module": "jellyfin_music_replay",
             "args": "--dry-run"
+        },
+        {
+            "name": "Python Debbuger: Check",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "jellyfin_music_replay",
+            "args": "--check"
         }
     ]
 }

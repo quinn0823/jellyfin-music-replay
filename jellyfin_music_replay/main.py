@@ -2,6 +2,7 @@ from collections.abc import Sequence
 from importlib.metadata import version
 
 from jellyfin_music_replay.args import parse_args
+from jellyfin_music_replay.check import write_unmatched_tsv
 from jellyfin_music_replay.client import JellyfinClient
 from jellyfin_music_replay.config import get_device_id, load_config
 from jellyfin_music_replay.database import get_audio_playbacks
@@ -13,7 +14,7 @@ VERSION = version('jellyfin-music-replay')
 
 def main(argv: Sequence[str] | None = None) -> None:
     args = parse_args(argv)
-    config = load_config()
+    config = load_config(include_period_configs=not args.check)
     device_id = get_device_id()
 
     # Authenticate with Jellyfin
@@ -38,18 +39,24 @@ def main(argv: Sequence[str] | None = None) -> None:
     playbacks = get_audio_playbacks(config.playback_reporting_db)
     print(f"Read {len(playbacks)} audio playback records from database")
 
-    # Aggregate into periods
+    # Aggregate into periods, resolve ItemNames to IDs, handle unmatched items if --check is specified
     periods = aggregate_by_periods(playbacks, config)
-    print(f"Generated {len(periods)} period(s)")
-    for p in periods:
-        print(f"  {p.name}: {len(p.items)} items")
+    if not args.check:
+        print(f"Generated {len(periods)} period(s)")
+        for p in periods:
+            print(f"  {p.name}: {len(p.items)} items")
 
-    if not periods:
-        print("No periods to process. Exiting.")
+        if not periods:
+            print("No periods to process. Exiting.")
+            return
+
+        resolve_periods(periods, jellyfin_index)
+    else:
+        resolve_periods(periods, jellyfin_index)
+
+        output_path = write_unmatched_tsv(periods[0])
+        print(f"Wrote {len(periods[0].unmatched_indices)} unmatched items to {output_path}")
         return
-
-    # Resolve ItemNames to IDs
-    resolve_periods(periods, jellyfin_index)
 
     # Fetch existing playlists
     existing_playlists = client.get_playlists(user_id)

@@ -60,19 +60,26 @@
 | `MONTH_REPLAY_MONTH_FORMAT`      | `str` (`strftime`) | `'%m'`                       | 月度回忆月格式                     |
 | `MONTH_REPLAY_TITLE_TEMPLATE`    | `str`              | `'Replay {year} M{month}'`   | 月度回忆标题模板                   |
 
-## 模式
+## 选项
 
-### `app` — 标准
+以下选项均互斥。
+
+### `app`—标准运行
 
 执行下方完整流程。
 
-### `app -n`、`app --dry-run` — 演练
+### `app -n`、`app --dry-run`—演练提交
 
-正常执行流程到 5.2.1，5.2.2 模拟提交。
+正常执行至流程 5.2.1，流程 5.2.2 改为模拟提交。
 
-### `app -c`、`app --check` — 检查
+### `app -c`、`app --check`—检查匹配
 
-<!-- 未完工。 -->
+执行流程 1 至流程 4。忽略时段和播放列表配置，对全时段播放记录项目进行 Jellyfin ID 匹配，将未匹配的项目以制表符分隔的 TSV 输出至工作目录 `unmatched_items.tsv`。保持当前排序（播放时长倒序）即可。
+
+```tsv
+PlayTime	PlayCount	ItemName
+{total_durations[index]}	{total_counts[index]}	{items[index]}
+```
 
 ## 流程
 

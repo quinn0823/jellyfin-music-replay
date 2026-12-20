@@ -65,8 +65,7 @@ python -m jellyfin_music_replay
 ## Options
 
 - `-n`, `--dry-run`: Runs through playlist preparation without submitting changes.
-
-<!-- - `-c`, `--check`: -->
+- `-c`, `--check`: Checks all-time playback records against Jellyfin and exports unmatched items to TSV.
 
 ## Configuration
 

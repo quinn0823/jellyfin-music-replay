@@ -73,8 +73,18 @@ def get_device_id() -> str:
     return new_id
 
 
-def load_config() -> Config:
+def load_config(*, include_period_configs: bool = True) -> Config:
     load_dotenv()
+
+    if include_period_configs:
+        all_time = _load_period_config("ALL_TIME", True, 100, "Replay All Time")
+        year = _load_period_config("YEAR", True, 100, "Replay {year}")
+        half = _load_period_config("HALF", False, 75, "Replay {year} H{half}")
+        quarter = _load_period_config("QUARTER", False, 50, "Replay {year} Q{quarter}")
+        month = _load_period_config("MONTH", False, 25, "Replay {year} M{month}", include_month_format=True)
+    else:
+        all_time = PeriodConfig(True, 0, "%Y", "")
+        year = half = quarter = month = PeriodConfig(False, 0, "%Y", "")
 
     return Config(
         device=_env("DEVICE", "Python"),
@@ -83,9 +93,9 @@ def load_config() -> Config:
         password=_env("JELLYFIN_PASSWORD"),
         playback_reporting_db=_env("PLAYBACK_REPORTING_DB"),
         is_public=_env_bool("IS_PUBLIC"),
-        all_time=_load_period_config("ALL_TIME", True, 100, "Replay All Time"),
-        year=_load_period_config("YEAR", True, 100, "Replay {year}"),
-        half=_load_period_config("HALF", False, 75, "Replay {year} H{half}"),
-        quarter=_load_period_config("QUARTER", False, 50, "Replay {year} Q{quarter}"),
-        month=_load_period_config("MONTH", False, 25, "Replay {year} M{month}", include_month_format=True),
+        all_time=all_time,
+        year=year,
+        half=half,
+        quarter=quarter,
+        month=month,
     )
