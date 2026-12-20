@@ -68,7 +68,7 @@ Authorization: MediaBrowser Client="{MEDIA_BROWSER_CLIENT}", Device="{DEVICE}", 
 
 ### Environment Variables
 
-See `.env.example` and `README_CLAUDE.md` for the full list. Key required vars:
+See `example.config.env` and `README_CLAUDE.md` for the full list. Key required vars:
 
 - `JELLYFIN_URL` — Jellyfin URL
 - `JELLYFIN_USERNAME`, `JELLYFIN_PASSWORD` — Jellyfin credentials
@@ -88,7 +88,7 @@ samples/                        # Sample API responses for reference
 specification/                  # Jellyfin OpenAPI spec
 
 README_CLAUDE.md                # Full specification (read this first)
-.env / .env.example             # Environment variables
+example.config.env              # Environment variable template
 pyproject.toml                  # Project config (uv, hatchling build backend)
 ```
 
@@ -98,4 +98,4 @@ pyproject.toml                  # Project config (uv, hatchling build backend)
 - The Jellyfin OpenAPI spec at `specification/jellyfin-openapi-10.10.7.json` is the API reference
 - `samples/` contains real API response samples referenced by the spec
 - User-facing output (playlist names, UI text) must be in English despite the spec being in Chinese
-- Dependencies: `requests` (HTTP client), `python-dotenv` (`.env` loading) — all else is stdlib
+- Dependencies: `requests` (HTTP client), `python-dotenv` (configuration-file loading) — all else is stdlib

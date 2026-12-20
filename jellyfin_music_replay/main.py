@@ -14,7 +14,7 @@ VERSION = version('jellyfin-music-replay')
 
 def main(argv: Sequence[str] | None = None) -> None:
     args = parse_args(argv)
-    config = load_config(include_period_configs=not args.check)
+    config = load_config(include_period_configs=not args.check, config_path=args.config)
     device_id = get_device_id()
 
     # Authenticate with Jellyfin

@@ -33,8 +33,8 @@ cd jellyfin-music-replay
 uv sync
 
 # Configure
-cp .env.example .env
-# Edit .env with your Jellyfin URL, credentials, and database path
+cp example.config.env config.env
+# Edit config.env with your Jellyfin URL, credentials, and database path
 ```
 
 ```bash
@@ -53,8 +53,8 @@ cd jellyfin-music-replay
 pip install -r requirements.txt
 
 # Configure
-cp .env.example .env
-# Edit .env with your Jellyfin URL, credentials, and database path
+cp example.config.env config.env
+# Edit config.env with your Jellyfin URL, credentials, and database path
 ```
 
 ```bash
@@ -64,12 +64,21 @@ python -m jellyfin_music_replay
 
 ## Options
 
-- `-n`, `--dry-run`: Runs through playlist preparation without submitting changes.
-- `-c`, `--check`: Checks all-time playback records against Jellyfin and exports unmatched items to TSV.
+- `-c`, `--check`: Check all-time playback records against Jellyfin and exports unmatched items to TSV.k
+- `-e CONFIG`, `--config CONFIG`: Specify an environment variable file to use.
+- `-n`, `--dry-run`: Run through playlist preparation without submitting changes.
 
 ## Configuration
 
-All settings are controlled via environment variables or a `.env` file in the project root.
+All settings are controlled via session environment variables or one configuration file. Session environment variables take precedence over configuration file.
+
+The app reads the first available file in this order:
+
+1. The file specified by `--config`
+2. `./config.env`
+3. The user configuration directory's `config.env`.
+
+If a required variable is missing and no configuration file is found, an example `config.env` will be created in the user configuration directory.
 
 ### Required
 
