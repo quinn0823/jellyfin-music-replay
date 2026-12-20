@@ -28,7 +28,7 @@ uv run python -m jellyfin_music_replay
 jellyfin_music_replay/
     __init__.py          # __version__
     __main__.py          # Entry point: python -m jellyfin_music_replay
-    config.py            # Env vars, .device_id, dataclasses
+    config.py            # Env vars, platform data device_id, dataclasses
     database.py          # SQLite reads (raw rows, no aggregation)
     client.py            # Jellyfin REST API (requests.Session)
     matching.py          # Jellyfin ItemName index and playback ID matching
@@ -78,7 +78,7 @@ Optional vars control all-time and period generation, playlist limits, title tem
 
 ### Local State
 
-- `.device_id` — random UUID stored in a text file at the project root (generated once, reused for subsequent runs)
+- `device_id` — random UUID stored in `platformdirs.user_data_path('jellyfin-music-replay')` (generated once, reused for subsequent runs)
 
 ### Project Structure
 
@@ -90,7 +90,6 @@ specification/                  # Jellyfin OpenAPI spec
 README_CLAUDE.md                # Full specification (read this first)
 .env / .env.example             # Environment variables
 pyproject.toml                  # Project config (uv, hatchling build backend)
-.device_id                      # Persistent device UUID (gitignored)
 ```
 
 ## Key Notes

@@ -1,9 +1,9 @@
 import os
 import uuid
 from dataclasses import dataclass
-from pathlib import Path
 
 from dotenv import load_dotenv
+from platformdirs import user_data_path
 
 
 @dataclass(frozen=True)
@@ -65,9 +65,10 @@ def _load_period_config(
 
 
 def get_device_id() -> str:
-    device_id_path = Path(".device_id")
+    device_id_path = user_data_path("jellyfin-music-replay") / "device_id"
     if device_id_path.exists() and device_id_path.read_text().strip():
         return device_id_path.read_text().strip()
+    device_id_path.parent.mkdir(parents=True, exist_ok=True)
     new_id = uuid.uuid4().hex
     device_id_path.write_text(new_id)
     return new_id

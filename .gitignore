@@ -230,7 +230,7 @@ jellyfin-openapi-*.json
 playback_reporting.db
 
 # Device ID
-.device_id
+?device_id
 
 # Unmatched items T/CSV files
 unmatched_items.[tc]sv

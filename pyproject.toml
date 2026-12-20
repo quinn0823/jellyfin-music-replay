@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.33.0"]
+requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
@@ -9,8 +9,9 @@ description = "Generate music replay playlists for Jellyfin over various time pe
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "python-dotenv>=1.2.2",
-    "requests>=2.34.2",
+    "platformdirs",
+    "python-dotenv",
+    "requests",
 ]
 license = "GPL-3.0-only"
 license-files = ["LICENSE"]

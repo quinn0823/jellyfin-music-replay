@@ -14,11 +14,11 @@
 
 ### 本地存储
 
-保存到以 `. + {变量名}` 命名的无扩展名文本文件。有此文件时，优先从本地读取。
+保存到 `platformdirs.user_data_path('jellyfin-music-replay') / {变量名}` 指向的文本文件。有此文件时，优先从本地读取。
 
-| 变量名      | 文件名       | 类型  | 值        | 说明                        |
-| ----------- | ------------ | ----- | --------- | --------------------------- |
-| `device_id` | `.device_id` | `str` | 随机 UUID | 设备唯一 ID（鉴权请求头用） |
+| 变量名      | 文件名      | 类型  | 值        | 说明                        |
+| ----------- | ----------- | ----- | --------- | --------------------------- |
+| `device_id` | `device_id` | `str` | 随机 UUID | 设备唯一 ID（鉴权请求头用） |
 
 ### 内部变量
 
@@ -34,9 +34,9 @@
 | 变量名                           | 类型               | 默认值                       | 说明                               |
 | -------------------------------- | ------------------ | ---------------------------- | ---------------------------------- |
 | `DEVICE`                         | `str`              | `'Python'`                   | 设备名（鉴权请求头用）             |
-| `JELLYFIN_URL`                            | `str`              |                              | Jellyfin JELLYFIN_URL                       |
-| `JELLYFIN_USERNAME`                       | `str`              |                              | Jellyfin 用户名                    |
-| `JELLYFIN_PASSWORD`                       | `str`              |                              | Jellyfin 密码                      |
+| `JELLYFIN_URL`                   | `str`              |                              | Jellyfin JELLYFIN_URL              |
+| `JELLYFIN_USERNAME`              | `str`              |                              | Jellyfin 用户名                    |
+| `JELLYFIN_PASSWORD`              | `str`              |                              | Jellyfin 密码                      |
 | `PLAYBACK_REPORTING_DB`          | `str`              |                              | 播放记录数据库路径                 |
 | `IS_PUBLIC`                      | `bool`             | `false`                      | 是否允许公开访问播放列表           |
 | `ALL_TIME_REPLAY`                | `bool`             | `true`                       | 生成全时段回忆                     |
