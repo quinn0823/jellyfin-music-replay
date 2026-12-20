@@ -13,6 +13,8 @@ class Period:
     name: str
     items: list[str]
     resolved_ids: list[str] = field(default_factory=list)
+    total_durations: list[int] = field(default_factory=list)
+    total_counts: list[int] = field(default_factory=list)
 
 
 def _all_time_key(_: datetime) -> tuple[int, ...]:
@@ -67,17 +69,19 @@ def _build_periods(
     if not pc.enabled:
         return []
 
-    # Aggregate: (period_key, item_name) -> total_duration
+    # Aggregate: (period_key, item_name) -> total duration and play count
     totals: dict[tuple[tuple[int, ...], str], int] = defaultdict(int)
+    counts: dict[tuple[tuple[int, ...], str], int] = defaultdict(int)
     for item_name, date_created_str, play_duration in playbacks:
         dt = datetime.fromisoformat(date_created_str)
         key = key_fn(dt)
         totals[(key, item_name)] += play_duration
+        counts[(key, item_name)] += 1
 
     # Group by period_key
-    by_period: dict[tuple[int, ...], list[tuple[str, int]]] = defaultdict(list)
+    by_period: dict[tuple[int, ...], list[tuple[str, int, int]]] = defaultdict(list)
     for (key, item_name), duration in totals.items():
-        by_period[key].append((item_name, duration))
+        by_period[key].append((item_name, duration, counts[(key, item_name)]))
 
     # Sort each period's items by duration descending, apply limit
     periods = []
@@ -90,7 +94,9 @@ def _build_periods(
             period_type=period_type,
             key=key,
             name=name,
-            items=[item_name for item_name, _ in ranked],
+            items=[item_name for item_name, _, _ in ranked],
+            total_durations=[duration for _, duration, _ in ranked],
+            total_counts=[count for _, _, count in ranked],
         ))
 
     return periods

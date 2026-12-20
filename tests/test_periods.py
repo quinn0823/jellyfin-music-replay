@@ -54,6 +54,8 @@ class AggregatePeriodsTests(unittest.TestCase):
             [(period.name, period.items) for period in periods],
             [("All Time", ["Song A", "Song B"])],
         )
+        self.assertEqual(periods[0].total_durations, [70, 50])
+        self.assertEqual(periods[0].total_counts, [2, 1])
 
     def test_monthly_periods_are_separated_and_zero_padded_by_default(self) -> None:
         playbacks = [
