@@ -159,7 +159,7 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
     - 数据表结构示例： @samples/playback_reporting.PlaybackActivity.json 。
 2. 筛选 `ItemType` 为 `Audio` 的项目。
 3. 以 `ItemName`（**注意**！不是 `ItemId`）为单位，根据 `DateCreated`（播放记录创建日期）和 `PlayDuration`（单位：秒），按配置的启用周期和数量限制，分别统计各个周期内播放总时长排行前 `{LIMIT}` 名，降序排列。若 `{LIMIT}` 为 `0`，则不限制数量。
-4. 每个周期的 `Period` 数据包含 `items`、`total_durations` 和 `total_counts` 三个并行列表，列表项在相同下标处相互对应。
+4. 每个周期的 `Period` 数据包含以下并行列表，列表项在相同下标处相互对应。
     - `items`：按播放总时长降序排列的 `ItemName` 列表。
     - `total_durations`：对应项目在该周期内的播放总时长（秒）。
     - `total_counts`：对应项目在该周期内的播放记录次数。
@@ -169,8 +169,10 @@ API 密钥连接没有指定用户，无法更新 / 删除项目，故使用用�
 通过 `ItemName`，从流程 2 的索引，获取项目 `Id`。
 
 1. 通过 `ItemName` 获取项目 `Id`。
-    - 错误处理：移除没有找到的项目，并控制台警告（同一 `ItemName` 只警告一次）。不补充项目，允许数量少于 {LIMIT}。
-2. 输出每个周期的项目 `id` 列表。
+    - 错误处理：记录没有找到的项目的周期排名下标，并控制台警告（同一 `ItemName` 只警告一次）。不补充项目，允许数量少于 `{LIMIT}`。
+2. `resolve_periods()` 原地更新每个周期的 `Period` 数据：
+    - `resolved_ids`：匹配成功的项目 `Id` 列表。
+    - `unmatched_indices`：匹配失败项目在周期排名中的下标列表。
 
 ### 5. 提交列表
 

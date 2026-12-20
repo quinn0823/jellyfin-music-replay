@@ -31,14 +31,18 @@ def build_jellyfin_index(audio_items: list[dict]) -> dict[str, dict]:
 def resolve_periods(periods: list[Period], jellyfin_index: dict[str, dict]) -> None:
     warned_item_names: set[str] = set()
     for period in periods:
-        resolved_ids = []
-        for item_name in period.items:
+        resolved_ids: list[str] = []
+        unmatched_indices: list[int] = []
+        for index, item_name in enumerate(period.items):
             if item_name in jellyfin_index:
                 resolved_ids.append(jellyfin_index[item_name]["id"])
-            elif item_name not in warned_item_names:
-                print(f"WARNING: No match for '{item_name}'", file=sys.stderr)
-                warned_item_names.add(item_name)
+            else:
+                unmatched_indices.append(index)
+                if item_name not in warned_item_names:
+                    print(f"WARNING: No match for '{item_name}'", file=sys.stderr)
+                    warned_item_names.add(item_name)
         period.resolved_ids = resolved_ids
+        period.unmatched_indices = unmatched_indices
 
 
 def _item_priority(item: dict) -> tuple[float, float]:

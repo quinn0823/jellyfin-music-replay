@@ -71,7 +71,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         }
 
         if period.name in playlist_name_to_id:
-            missing_count = len(period.items) - len(period.resolved_ids)
+            missing_count = len(period.unmatched_indices)
             missing_text = f", -{missing_count} items" if missing_count else ""
             if args.dry_run:
                 print(
@@ -85,7 +85,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                     f"({len(period.resolved_ids)} items{missing_text})"
                 )
         else:
-            missing_count = len(period.items) - len(period.resolved_ids)
+            missing_count = len(period.unmatched_indices)
             missing_text = f", -{missing_count} items" if missing_count else ""
             if args.dry_run:
                 print(

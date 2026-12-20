@@ -13,6 +13,7 @@ class Period:
     name: str
     items: list[str]
     resolved_ids: list[str] = field(default_factory=list)
+    unmatched_indices: list[int] = field(default_factory=list)
     total_durations: list[int] = field(default_factory=list)
     total_counts: list[int] = field(default_factory=list)
 

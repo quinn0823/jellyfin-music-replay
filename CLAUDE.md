@@ -54,7 +54,7 @@ SQLite DB (PlaybackActivity table)
 - **Lookup index by `ItemName`**: Built once from all Jellyfin Audio items using `AlbumArtists`, `Name`, and `Album`, then used to resolve playback records to their `Id`.
 - **Duplicate lookup keys**: Prefer the item with the lower disc number (`ParentIndexNumber`), then the lower track number (`IndexNumber`).
 - **Play duration, not play count**: Ranking is by total `PlayDuration` (seconds), not number of plays.
-- **Parallel period statistics**: Each `Period` keeps `items`, `total_durations`, and `total_counts` aligned by index; durations and counts summarize the ranked item for that period.
+- **Parallel period statistics**: Each `Period` keeps `items`, `total_durations`, and `total_counts` aligned by index; durations and counts summarize the ranked item for that period. `resolve_periods()` records unmatched ranking indices in `unmatched_indices`.
 - **Username/password auth** (not API key): API key-based auth can't update/delete playlists, so the app authenticates by username/password to obtain an access token.
 - **`database.py` returns raw rows, `periods.py` does aggregation**: Clean separation — DB layer is unaware of period logic, period logic is unaware of DB.
 
