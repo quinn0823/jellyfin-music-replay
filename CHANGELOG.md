@@ -9,21 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Generate an all-time replay playlist and monthly replay playlists.
-    - Configure generation, track limits, and playlist title templates for the new replay modes.
-    - Support `strftime` month formats in monthly replay titles through `MONTH_REPLAY_MONTH_FORMAT`.
-- Add focused tests for all-time and monthly period aggregation.
+- Support all-time and monthly replay playlists, including configurable limits, title templates, and `strftime` month formatting.
+- Add `-n`, `--dry-run` option to prepare playlists without submitting changes to Jellyfin.
+- Add `-c`, `--check` option to identify unmatched playback records and export them to `unmatched_items.tsv`.
 
 ### Changed
 
-- Lower the minimum supported Python version to 3.10.
-- Change the default replay limits to 100 for all-time, 100 for year, 75 for half-year, 50 for quarter, and 25 for month.
-- Disable half-year, quarter, and monthly replay generation by default.
-- Update setup and compatibility documentation, including the `strftime` format reference and tested Jellyfin Server 12.4 / Playback Reporting 19.0.0.0 versions.
+- Standardize Jellyfin connection environment variables as `JELLYFIN_URL`, `JELLYFIN_USERNAME`, and `JELLYFIN_PASSWORD`.
+- Treat replay limits of `0` as unlimited.
+- Update replay defaults: all-time and year replays are enabled with limits of 100; half-year, quarter, and month replays are disabled with limits of 75, 50, and 25 respectively.
+- Retrieve the client version from the package metadata, instead of hardcoding it in the source code.
+- Improve package metadata, and lower the minimum supported Python version from 3.14 to 3.10.
+- Expand setup, configuration, and compatibility documentation.
 
 ### Fixed
 
-- Raise a clear error for unsupported period types instead of attempting to format an unknown replay period.
+- Load Jellyfin configuration variables correctly without overriding values already present in the process environment.
+- Avoid formatting unsupported period types.
 
 ## [0.3.0] - 2026-12-16
 
