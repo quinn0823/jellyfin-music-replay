@@ -64,20 +64,23 @@ python -m jellyfin_music_replay
 
 ## Options
 
-- `-c`, `--check`: Check all-time playback records against Jellyfin and exports unmatched items to TSV.k
+- `-c`, `--check`: Check all-time playback records against Jellyfin and exports unmatched items to TSV.
 - `-e CONFIG`, `--config CONFIG`: Specify an environment variable file to use.
 - `-n`, `--dry-run`: Run through playlist preparation without submitting changes.
 
 ## Configuration
 
-All settings are controlled via session environment variables or one configuration file. Session environment variables take precedence over configuration file.
+Settings can be provided through session environment variables or one environment variable file. The configuration precedence is:
 
-If `--config` is specified, the app reads only that file. Without `--config`, the app reads the first available file:
+1. Session environment variables.
+2. One configuration file:
+    - With `--config CONFIG`, the program reads only that file. If it does not exist, the program creates an example file at that path.
+    - Without `--config`, the program reads the first existing file in the following locations:
+        1. `config.env` in the default user configuration directory, if it exists.
+        2. `config.env` in the current directory, if it exists.
+3. Built-in defaults for optional settings.
 
-1. `./config.env`
-2. The user configuration directory's `config.env`.
-
-If a required variable is missing and the configuration file is not found, an example `config.env` is created at the specified path or in the user configuration directory.
+When a required variable is missing, and neither default location contains `config.env`, the program creates an example in the default user configuration directory.
 
 ### Required
 
@@ -147,6 +150,27 @@ Each period type (all time, year, half-year, quarter, month) can be independentl
 
 > [!NOTE]
 > `%b` and `%B` are not recommended; cannot be sorted chronologically.
+
+## Directories
+
+The program uses the following locations:
+
+| Path                                     | Purpose                                                     |
+| ---------------------------------------- | ----------------------------------------------------------- |
+| User config directory / `config.env`     | Default configuration file.                                 |
+| Current working directory / `config.env` | Fallback file when no default configuration file exists.    |
+| Path specified by `-e`, `--config`       | Custom configuration file.                                  |
+| User data directory / `device_id`        | Persistent Jellyfin device ID. It is created automatically. |
+
+The user locations are resolved by `platformdirs` and vary by operating system:
+
+| Operating system | User config directory                                 | User data directory                                      |
+| ---------------- | ----------------------------------------------------- | -------------------------------------------------------- |
+| Linux            | `${XDG_CONFIG_HOME:-~/.config}/jellyfin-music-replay` | `${XDG_DATA_HOME:-~/.local/share}/jellyfin-music-replay` |
+| macOS            | `~/Library/Application Support/jellyfin-music-replay` | `~/Library/Application Support/jellyfin-music-replay`    |
+| Windows          | `%LOCALAPPDATA%\jellyfin-music-replay`                | `%LOCALAPPDATA%\jellyfin-music-replay`                   |
+
+The playback database path is user-configured through `PLAYBACK_REPORTING_DB`.
 
 ## Copyright
 
