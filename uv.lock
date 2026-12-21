@@ -161,7 +161,6 @@ wheels = [
 
 [[package]]
 name = "jellyfin-music-replay"
-version = "0.3.0"
 source = { editable = "." }
 default-groups = []
 dependencies = [
