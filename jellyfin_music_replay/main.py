@@ -44,14 +44,14 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     # Aggregate into periods, resolve ItemNames to IDs, handle unmatched items if --check is specified
     periods = aggregate_by_periods(playbacks, config)
+    if not periods:
+        print("No playback records to process. Exiting.")
+        return
+
     if not args.check:
         print(f"Generated {len(periods)} period(s)")
         for p in periods:
             print(f"  {p.name}: {len(p.items)} items")
-
-        if not periods:
-            print("No periods to process. Exiting.")
-            return
 
         resolve_periods(periods, jellyfin_index)
     else:
