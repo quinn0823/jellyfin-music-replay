@@ -8,6 +8,31 @@ from jellyfin_music_replay.config import load_config
 
 
 class ConfigLoadingTests(unittest.TestCase):
+    def test_missing_specified_config_is_created_and_does_not_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            specified_config = root / "missing" / "specified.env"
+            (root / "config.env").write_text(
+                "JELLYFIN_URL=http://fallback\n"
+                "JELLYFIN_USERNAME=fallback\n"
+                "JELLYFIN_PASSWORD=fallback\n"
+                "PLAYBACK_REPORTING_DB=/fallback.db\n",
+                encoding="utf-8",
+            )
+
+            with (
+                patch.dict(os.environ, {}, clear=True),
+                patch("jellyfin_music_replay.config.Path.cwd", return_value=root),
+                self.assertRaises(SystemExit),
+                patch("builtins.print") as printed,
+            ):
+                load_config(config_path=specified_config)
+
+            self.assertTrue(specified_config.exists())
+            self.assertIn("JELLYFIN_URL=", specified_config.read_text(encoding="utf-8"))
+            message = " ".join(str(call) for call in printed.call_args_list)
+            self.assertIn(str(specified_config), message)
+
     def test_missing_required_values_prompt_existing_config_without_creating_user_file(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

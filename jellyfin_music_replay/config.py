@@ -105,15 +105,25 @@ def _load_period_config(
 
 
 def _config_candidates(config_path: str | os.PathLike[str] | None) -> list[Path]:
-    candidates: list[Path] = []
     if config_path is not None:
-        candidates.append(Path(config_path).expanduser())
-    candidates.append(Path.cwd() / "config.env")
-    candidates.append(user_config_path("jellyfin-music-replay") / "config.env")
-    return candidates
+        return [Path(config_path).expanduser()]
+    return [
+        Path.cwd() / "config.env",
+        user_config_path("jellyfin-music-replay") / "config.env",
+    ]
 
 
 def _read_config(config_path: str | os.PathLike[str] | None) -> tuple[dict[str, str | None], Path | None]:
+    if config_path is not None:
+        candidate = Path(config_path).expanduser()
+        if not candidate.is_file():
+            candidate.parent.mkdir(parents=True, exist_ok=True)
+            candidate.write_text(CONFIG_TEMPLATE, encoding="utf-8")
+        try:
+            return dict(dotenv_values(candidate)), candidate
+        except OSError:
+            return {}, candidate
+
     for candidate in _config_candidates(config_path):
         if candidate.is_file():
             try:
