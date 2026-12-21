@@ -22,44 +22,19 @@ The minimum compatible Jellyfin Server version is unknown. The following version
 
 ## Quick Start
 
-### uv
-
 ```bash
-# Clone the repo or download the source code
-git clone https://github.com/quinn0823/jellyfin-music-replay.git
-cd jellyfin-music-replay
+# Install using pipx or uv tool
+pipx install "git+https://github.com/quinn0823/jellyfin-music-replay.git"
 
-# Install dependencies
-uv sync
-
-# Configure
-cp example.config.env config.env
-# Edit config.env with your Jellyfin URL, credentials, and database path
+# Run once to create an example config file and print its path
+jellyfin-music-replay
 ```
 
-```bash
-# Run
-uv run jellyfin-music-replay
-```
-
-### pip
+Edit the generated config file with your Jellyfin URL, credentials, database path, etc.
 
 ```bash
-# Clone the repo or download the source code
-git clone https://github.com/quinn0823/jellyfin-music-replay.git
-cd jellyfin-music-replay
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Configure
-cp example.config.env config.env
-# Edit config.env with your Jellyfin URL, credentials, and database path
-```
-
-```bash
-# Run
-python -m jellyfin_music_replay
+# Run again to generate playlists
+jellyfin-music-replay
 ```
 
 ## Options
