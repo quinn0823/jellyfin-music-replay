@@ -128,6 +128,8 @@ def _write_example_config(path: Path) -> None:
     if path.exists():
         return
     path.write_text(EXAMPLE_CONFIG, encoding="utf-8")
+    if os.name == "posix":
+        path.chmod(0o600)
 
 
 def _missing_required_variables() -> list[str]:
