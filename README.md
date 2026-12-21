@@ -70,15 +70,17 @@ python -m jellyfin_music_replay
 
 ## Configuration
 
-All settings are controlled via session environment variables or an environment variable file. Configuration precedence is:
+Settings can be provided through session environment variables or one environment variable file. The configuration precedence is:
 
 1. Session environment variables.
-2. A configuration file, either:
-    - Specified with `--config CONFIG`. If the file does not exist, the program creates an example at that path.
-    - `config.env` in the default user configuration path (`platformdirs.user_config_path('jellyfin-music-replay')`), if it exists.
+2. One configuration file:
+    - With `--config CONFIG`, the program reads only that file. If it does not exist, the program creates an example file at that path.
+    - Without `--config`, the program reads the first existing file in the following locations:
+        1. `config.env` in the default user configuration directory, if it exists.
+        2. `config.env` in the current directory, if it exists.
 3. Built-in defaults for optional settings.
 
-If a required variable is missing, the program creates an example configuration file at the specified `--config` path or the default user configuration path.
+When a required variable is missing, and neither default location contains `config.env`, the program creates an example in the default user configuration directory.
 
 ### Required
 

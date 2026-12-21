@@ -141,24 +141,27 @@ def load_config(
 ) -> Config:
     if config_path is not None:
         selected_config = Path(config_path).expanduser()
-        if selected_config.exists():
-            load_dotenv(selected_config, override=False)
-        else:
+        if not selected_config.exists():
             _write_example_config(selected_config)
             print("Specified configuration file does not exist. An example has been created.")
             print(f"Please update the configuration file at {selected_config} and run again.")
             raise SystemExit(0)
     else:
-        selected_config = DEFAULT_CONFIG_PATH
-        if selected_config.exists():
-            load_dotenv(selected_config, override=False)
+        current_directory_config = Path.cwd() / "config.env"
+        if DEFAULT_CONFIG_PATH.exists():
+            selected_config = DEFAULT_CONFIG_PATH
+        elif current_directory_config.exists():
+            selected_config = current_directory_config
+        else:
+            selected_config = DEFAULT_CONFIG_PATH
+    load_dotenv(selected_config, override=False)
 
     missing = _missing_required_variables()
     if missing:
         _write_example_config(selected_config)
         print(f"Required environment variables are missing: {', '.join(missing)}")
         print(f"Please update the configuration file at {selected_config} and run again.")
-        raise SystemExit(1)
+        raise SystemExit(0)
 
     if include_period_configs:
         all_time = _load_period_config("ALL_TIME", True, 100, "Replay All Time")

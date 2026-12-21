@@ -32,12 +32,14 @@
 环境变量或存储于配置文件。有默认值的为可选配置项，允许此环境变量为空或不存在；`{}` 为占位符，用于程序自动生成。环境变量优先级：
 
 1. 会话环境变量
-2. 配置文件二选一（不覆盖会话环境变量；文件不存在不回退）：
-    - 指定 `--config` 时，只读取该文件，不存在时创建示例文件并退出
-    - 未指定 `--config` 时，只读取 `platformdirs.user_config_path('jellyfin-music-replay') / 'config.env'`（若存在）
+2. 配置文件二选一（不覆盖会话环境变量）：
+    - 指定 `--config` 时，只读取该文件，不存在时在此创建示例并退出
+    - 未指定 `--config` 时：
+        1. 先读取 `platformdirs.user_config_path('jellyfin-music-replay') / 'config.env'`（若存在）
+        2. 否则回退读取当前目录的 `config.env`（若存在）
 3. 默认值
 
-当最终必需的环境变量缺失时，在 `--config` 指定路径或 `platformdirs.user_config_path('jellyfin-music-replay')` 创建示例配置文件 `config.env`，并提示用户填写；如果文件存在不覆盖，提示用户前往填写。
+当最终必需的环境变量缺失时，在找到的配置文件（都不存在时创建示例文件 `platformdirs.user_config_path('jellyfin-music-replay') / 'config.env'`）提示用户填写。
 
 | 变量名                           | 类型               | 默认值                       | 说明                               |
 | -------------------------------- | ------------------ | ---------------------------- | ---------------------------------- |
