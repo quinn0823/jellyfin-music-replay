@@ -9,17 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Support all-time and monthly replay playlists, including configurable limits, title templates, and `strftime` month formatting.
-- Add `-n`, `--dry-run` option to prepare playlists without submitting changes to Jellyfin.
-- Add `-c`, `--check` option to identify unmatched playback records and export them to `unmatched_items.tsv`.
+- Support all-time and monthly replay playlists, including configurable limits, title templates, and strftime year/month formatting.
+- Add `-c`, `--check` option to check all-time playback records against Jellyfin and export unmatched items to TSV.
+- Add `-e CONFIG`, `--config CONFIG` option to pecify an environment variable file to use.
+- Add `-n`, `--dry-run` option to perform a trial run without submitting changes or writing files.
 
 ### Changed
 
+- Store the configuration and device ID in platform-specific user directories. By default, the program searches for a `config.env` file in the current directory and in user config directory.
 - Standardize Jellyfin connection environment variables as `JELLYFIN_URL`, `JELLYFIN_USERNAME`, and `JELLYFIN_PASSWORD`.
 - Treat replay limits of `0` as unlimited.
 - Update replay defaults: all-time and year replays are enabled with limits of 100; half-year, quarter, and month replays are disabled with limits of 75, 50, and 25 respectively.
-- Retrieve the client version from the package metadata, instead of hardcoding it in the source code.
-- Improve package metadata, and lower the minimum supported Python version from 3.14 to 3.10.
+- Improve package metadata, add distribution build and publishing configuration.
 - Expand setup, configuration, and compatibility documentation.
 
 ### Fixed

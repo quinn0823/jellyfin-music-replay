@@ -23,8 +23,8 @@ The minimum compatible Jellyfin Server version is unknown. The following version
 ## Quick Start
 
 ```bash
-# Install using pipx or uv tool
-pipx install "git+https://github.com/quinn0823/jellyfin-music-replay.git"
+# Install using pipx, uv tool or pip
+pipx install jellyfin-music-replay
 
 # Run once to create an example config file and print its path
 jellyfin-music-replay
@@ -45,17 +45,17 @@ jellyfin-music-replay
 
 ## Configuration
 
-Settings can be provided through session environment variables or one environment variable file. The configuration precedence is:
+Settings can be provided through **session environment variables** and **one environment variable file**. The configuration precedence is:
 
 1. Session environment variables.
 2. One configuration file:
     - With `--config CONFIG`, the program reads only that file. If it does not exist, the program creates an example file at that path.
-    - Without `--config`, the program reads the first existing file in the following locations:
-        1. `config.env` in the current directory, if it exists.
-        2. `config.env` in the user config directory, if it exists.
+    - Without `--config`, the program reads the **first** existing file in the following locations:
+        1. `config.env` in the **current directory**, if it exists.
+        2. `config.env` in the **user config directory**, if it exists.
 3. Built-in defaults for optional settings.
 
-When a required variable is missing, and neither default location contains `config.env`, the program creates an example in the user config directory.
+When a required variable is missing, and neither default location contains `config.env`, the program creates an example in the **user config directory**.
 
 ### Required
 
