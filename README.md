@@ -108,30 +108,30 @@ Each period type (all time, year, half-year, quarter, month) can be independentl
 |                                  |                            |                                                     |
 | `YEAR_REPLAY`                    | `true`                     | Generate year replay playlists                      |
 | `YEAR_REPLAY_LIMIT`              | `100`                      | Max songs per year replay (`0` = unlimited)         |
-| `YEAR_REPLAY_YEAR_FORMAT`        | `%Y`                       | Year format in year playlist name (`strftime`)      |
+| `YEAR_REPLAY_YEAR_FORMAT`        | `%Y`                       | Year format in year playlist name (strftime)      |
 | `YEAR_REPLAY_TITLE_TEMPLATE`     | `Replay {year}`            | Year playlist name template                         |
 |                                  |                            |                                                     |
 | `HALF_REPLAY`                    | `false`                    | Generate half-year replay playlists                 |
 | `HALF_REPLAY_LIMIT`              | `75`                       | Max songs per half-year replay (`0` = unlimited)    |
-| `HALF_REPLAY_YEAR_FORMAT`        | `%Y`                       | Year format in half-year playlist name (`strftime`) |
+| `HALF_REPLAY_YEAR_FORMAT`        | `%Y`                       | Year format in half-year playlist name (strftime) |
 | `HALF_REPLAY_TITLE_TEMPLATE`     | `Replay {year} H{half}`    | Half-year playlist name template                    |
 |                                  |                            |                                                     |
 | `QUARTER_REPLAY`                 | `false`                    | Generate quarter replay playlists                   |
 | `QUARTER_REPLAY_LIMIT`           | `50`                       | Max songs per quarter replay (`0` = unlimited)      |
-| `QUARTER_REPLAY_YEAR_FORMAT`     | `%Y`                       | Year format in quarter playlist name (`strftime`)   |
+| `QUARTER_REPLAY_YEAR_FORMAT`     | `%Y`                       | Year format in quarter playlist name (strftime)   |
 | `QUARTER_REPLAY_TITLE_TEMPLATE`  | `Replay {year} Q{quarter}` | Quarter playlist name template                      |
 |                                  |                            |                                                     |
 | `MONTH_REPLAY`                   | `false`                    | Generate month replay playlists                     |
 | `MONTH_REPLAY_LIMIT`             | `25`                       | Max songs per month replay (`0` = unlimited)        |
-| `MONTH_REPLAY_YEAR_FORMAT`       | `%Y`                       | Year format in month playlist name (`strftime`)     |
-| `MONTH_REPLAY_MONTH_FORMAT`      | `%m`                       | Month format in month playlist name (`strftime`)    |
+| `MONTH_REPLAY_YEAR_FORMAT`       | `%Y`                       | Year format in month playlist name (strftime)     |
+| `MONTH_REPLAY_MONTH_FORMAT`      | `%m`                       | Month format in month playlist name (strftime)    |
 | `MONTH_REPLAY_TITLE_TEMPLATE`    | `Replay {year} M{month}`   | Month playlist name template                        |
 
 #### Template Placeholders
 
 - `{year}`: formatted according to `*_YEAR_FORMAT`
-- `{half}`: `1` (Jan–Jun), `2` (Jul–Dec)
-- `{quarter}`: `1` (Jan–Mar), `2` (Apr–Jun), `3` (Jul–Sep), `4` (Oct–Dec)
+- `{half}`: 1 (Jan–Jun), 2 (Jul–Dec)
+- `{quarter}`: 1 (Jan–Mar), 2 (Apr–Jun), 3 (Jul–Sep), 4 (Oct–Dec)
 - `{month}`: formatted according to `MONTH_REPLAY_MONTH_FORMAT`
 
 #### strftime Format Reference
@@ -139,12 +139,12 @@ Each period type (all time, year, half-year, quarter, month) can be independentl
 [https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes)
 
 - Year
-    - `%Y`: 4-digit year (e.g., `2026`)
-    - `%y`: 2-digit year (e.g., `26`)
+    - `%Y`: 4-digit year (e.g., 2026)
+    - `%y`: 2-digit year (e.g., 26)
 - Month
-    - `%m`: 2-digit month (`01`, `02`, …, `12`)
-    - `%b`: abbreviated month name (`Jan`, `Feb`, …, `Dec`)
-    - `%B`: full month name (`January`, `February`, …, `December`)
+    - `%m`: 2-digit month (01, 02, …, 12)
+    - `%b`: abbreviated month name (Jan, Feb, …, Dec)
+    - `%B`: full month name (January, February, …, December)
 
 > [!NOTE]
 > `%b` and `%B` are not recommended; cannot be sorted chronologically.
