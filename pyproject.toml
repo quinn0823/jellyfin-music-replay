@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "jellyfin-music-replay"
-version = "0.3.0"
+dynamic = ["version"]
 description = "Generate music replay playlists for Jellyfin over various time periods."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -37,6 +37,9 @@ Changelog = "https://github.com/quinn0823/jellyfin-music-replay/blob/main/CHANGE
 
 [project.scripts]
 jellyfin-music-replay = "jellyfin_music_replay.main:main"
+
+[tool.hatch.version]
+path = "jellyfin_music_replay/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["jellyfin_music_replay"]
