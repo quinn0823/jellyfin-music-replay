@@ -1,9 +1,58 @@
 import os
 import uuid
 from dataclasses import dataclass
+from pathlib import Path
 
 from dotenv import load_dotenv
-from platformdirs import user_data_path
+from platformdirs import user_config_path, user_data_path
+
+
+EXAMPLE_CONFIG = """# DEVICE=Python
+
+JELLYFIN_URL=http://localhost:8096
+JELLYFIN_USERNAME=
+JELLYFIN_PASSWORD=
+
+PLAYBACK_REPORTING_DB=C:\\ProgramData\\Jellyfin\\Server\\data\\playback_reporting.db
+
+# IS_PUBLIC=false
+
+# ALL_TIME_REPLAY=true
+# ALL_TIME_REPLAY_LIMIT=100
+# ALL_TIME_REPLAY_TITLE_TEMPLATE=Replay All Time
+
+# YEAR_REPLAY=true
+# YEAR_REPLAY_LIMIT=100
+# YEAR_REPLAY_YEAR_FORMAT=%Y
+# YEAR_REPLAY_TITLE_TEMPLATE=Replay {year}
+
+# HALF_REPLAY=false
+# HALF_REPLAY_LIMIT=75
+# HALF_REPLAY_YEAR_FORMAT=%Y
+# HALF_REPLAY_TITLE_TEMPLATE=Replay {year} H{half}
+
+# QUARTER_REPLAY=false
+# QUARTER_REPLAY_LIMIT=50
+# QUARTER_REPLAY_YEAR_FORMAT=%Y
+# QUARTER_REPLAY_TITLE_TEMPLATE=Replay {year} Q{quarter}
+
+# MONTH_REPLAY=false
+# MONTH_REPLAY_LIMIT=25
+# MONTH_REPLAY_YEAR_FORMAT=%Y
+# MONTH_REPLAY_MONTH_FORMAT=%m
+# MONTH_REPLAY_TITLE_TEMPLATE=Replay {year} M{month}
+"""
+
+REQUIRED_ENVIRONMENT_VARIABLES = (
+    "JELLYFIN_URL",
+    "JELLYFIN_USERNAME",
+    "JELLYFIN_PASSWORD",
+    "PLAYBACK_REPORTING_DB",
+)
+
+PACKAGE_NAME = "jellyfin-music-replay"
+DEFAULT_CONFIG_PATH = user_config_path(PACKAGE_NAME) / "config.env"
+DEFAULT_DEVICE_ID_PATH = user_data_path(PACKAGE_NAME) / "device_id"
 
 
 @dataclass(frozen=True)
@@ -65,7 +114,7 @@ def _load_period_config(
 
 
 def get_device_id() -> str:
-    device_id_path = user_data_path("jellyfin-music-replay") / "device_id"
+    device_id_path = DEFAULT_DEVICE_ID_PATH
     if device_id_path.exists() and device_id_path.read_text().strip():
         return device_id_path.read_text().strip()
     device_id_path.parent.mkdir(parents=True, exist_ok=True)
@@ -74,8 +123,42 @@ def get_device_id() -> str:
     return new_id
 
 
-def load_config(*, include_period_configs: bool = True) -> Config:
-    load_dotenv()
+def _write_example_config(path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        return
+    path.write_text(EXAMPLE_CONFIG, encoding="utf-8")
+
+
+def _missing_required_variables() -> list[str]:
+    return [key for key in REQUIRED_ENVIRONMENT_VARIABLES if not os.environ.get(key, "").strip()]
+
+
+def load_config(
+    *,
+    include_period_configs: bool = True,
+    config_path: str | os.PathLike[str] | None = None,
+) -> Config:
+    if config_path is not None:
+        selected_config = Path(config_path).expanduser()
+        if selected_config.exists():
+            load_dotenv(selected_config, override=False)
+        else:
+            _write_example_config(selected_config)
+            print("Specified configuration file does not exist. An example has been created.")
+            print(f"Please update the configuration file at {selected_config} and run again.")
+            raise SystemExit(0)
+    else:
+        selected_config = DEFAULT_CONFIG_PATH
+        if selected_config.exists():
+            load_dotenv(selected_config, override=False)
+
+    missing = _missing_required_variables()
+    if missing:
+        _write_example_config(selected_config)
+        print(f"Required environment variables are missing: {', '.join(missing)}")
+        print(f"Please update the configuration file at {selected_config} and run again.")
+        raise SystemExit(1)
 
     if include_period_configs:
         all_time = _load_period_config("ALL_TIME", True, 100, "Replay All Time")
