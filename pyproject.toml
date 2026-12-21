@@ -44,6 +44,16 @@ path = "jellyfin_music_replay/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["jellyfin_music_replay"]
 
+[tool.hatch.build.targets.sdist]
+include = [
+    "jellyfin_music_replay",
+    "tests",
+    "CHANGELOG.md",
+    "LICENSE",
+    "pyproject.toml",
+    "README.md"
+]
+
 [dependency-groups]
 dev = [
     "pytest>=8.0.0",
