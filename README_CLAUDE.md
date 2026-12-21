@@ -35,8 +35,8 @@
 2. 配置文件（不覆盖会话环境变量）：
     - 指定 `--config` 时，只读取该文件，不存在时在此创建示例文件并退出
     - 未指定 `--config` 时，读取首个存在的文件：
-        1. `platformdirs.user_config_path('jellyfin-music-replay') / 'config.env'`（若存在）
         2. 当前目录的 `config.env`（若存在）
+        1. `platformdirs.user_config_path('jellyfin-music-replay') / 'config.env'`（若存在）
 3. 默认值
 
 当最终必需的环境变量缺失时，提示用户前往找到的配置文件（都不存在时，在 `platformdirs.user_config_path('jellyfin-music-replay')` 创建示例文件 `config.env`）填写。

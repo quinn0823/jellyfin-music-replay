@@ -148,10 +148,10 @@ def load_config(
             raise SystemExit(0)
     else:
         current_directory_config = Path.cwd() / "config.env"
-        if DEFAULT_CONFIG_PATH.exists():
-            selected_config = DEFAULT_CONFIG_PATH
-        elif current_directory_config.exists():
+        if current_directory_config.exists():
             selected_config = current_directory_config
+        elif DEFAULT_CONFIG_PATH.exists():
+            selected_config = DEFAULT_CONFIG_PATH
         else:
             selected_config = DEFAULT_CONFIG_PATH
     load_dotenv(selected_config, override=False)

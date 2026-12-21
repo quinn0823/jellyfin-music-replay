@@ -51,11 +51,11 @@ Settings can be provided through session environment variables or one environmen
 2. One configuration file:
     - With `--config CONFIG`, the program reads only that file. If it does not exist, the program creates an example file at that path.
     - Without `--config`, the program reads the first existing file in the following locations:
-        1. `config.env` in the default user configuration directory, if it exists.
-        2. `config.env` in the current directory, if it exists.
+        1. `config.env` in the current directory, if it exists.
+        2. `config.env` in the user config directory, if it exists.
 3. Built-in defaults for optional settings.
 
-When a required variable is missing, and neither default location contains `config.env`, the program creates an example in the default user configuration directory.
+When a required variable is missing, and neither default location contains `config.env`, the program creates an example in the user config directory.
 
 ### Required
 
