@@ -39,7 +39,7 @@ def resolve_periods(periods: list[Period], jellyfin_index: dict[str, dict]) -> N
             else:
                 unmatched_indices.append(index)
                 if item_name not in warned_item_names:
-                    print(f"WARNING: No match for '{item_name}'", file=sys.stderr)
+                    print(f"WARNING: No match for {item_name}", file=sys.stderr)
                     warned_item_names.add(item_name)
         period.resolved_ids = resolved_ids
         period.unmatched_indices = unmatched_indices

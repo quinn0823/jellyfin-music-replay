@@ -30,17 +30,17 @@ def main(argv: Sequence[str] | None = None) -> None:
         device_id,
         VERSION,
     )
-    print(f"Authenticated as user {user_id}")
+    print(f"Authenticated as user {user_id}.")
 
     # Fetch all audio items and build lookup index
     audio_items = client.get_audio_items(user_id)
-    print(f"Fetched {len(audio_items)} audio items from Jellyfin")
+    print(f"Fetched {len(audio_items)} audio items from Jellyfin.")
 
     jellyfin_index = build_jellyfin_index(audio_items)
 
     # Read playback data
     playbacks = get_audio_playbacks(config.playback_reporting_db)
-    print(f"Read {len(playbacks)} audio playback records from database")
+    print(f"Read {len(playbacks)} audio playback records from database.")
 
     # Aggregate into periods, resolve ItemNames to IDs, handle unmatched items if --check is specified
     periods = aggregate_by_periods(playbacks, config)
@@ -49,16 +49,16 @@ def main(argv: Sequence[str] | None = None) -> None:
         return
 
     if not args.check:
-        print(f"Generated {len(periods)} period(s)")
+        print(f"Generated {len(periods)} periods:")
         for p in periods:
-            print(f"  {p.name}: {len(p.items)} items")
+            print(f"    {p.name}: {len(p.items)} items")
 
         resolve_periods(periods, jellyfin_index)
     else:
         resolve_periods(periods, jellyfin_index)
 
         output_path = write_unmatched_tsv(periods[0])
-        print(f"Wrote {len(periods[0].unmatched_indices)} unmatched items to {output_path}")
+        print(f"Wrote {len(periods[0].unmatched_indices)} unmatched items to {output_path}.")
         return
 
     # Fetch existing playlists
@@ -68,7 +68,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     # Create or update playlists
     for period in periods:
         if not period.resolved_ids:
-            print(f"Skipping '{period.name}' (no matched items)")
+            print(f"Skipping: {period.name} (no matched items)")
             continue
 
         body = {
