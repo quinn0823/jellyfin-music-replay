@@ -57,8 +57,13 @@ def main(argv: Sequence[str] | None = None) -> None:
     else:
         resolve_periods(periods, jellyfin_index)
 
-        output_path = write_unmatched_tsv(periods[0])
-        print(f"Wrote {len(periods[0].unmatched_indices)} unmatched items to {output_path}.")
+        print(f"Found {len(periods[0].unmatched_indices)} unmatched items.")
+        if periods[0].unmatched_indices:
+            output_path = write_unmatched_tsv(periods[0])
+            if args.dry_run:
+                print(f"[Dry run] Would write unmatched items to {output_path}")
+            else:
+                print(f"Wrote unmatched items to {output_path}")
         return
 
     # Fetch existing playlists

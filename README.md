@@ -39,9 +39,9 @@ jellyfin-music-replay
 
 ## Options
 
-- `-c`, `--check`: Check all-time playback records against Jellyfin and exports unmatched items to TSV.
+- `-c`, `--check`: Check all-time playback records against Jellyfin and export unmatched items to TSV.
 - `-e CONFIG`, `--config CONFIG`: Specify an environment variable file to use.
-- `-n`, `--dry-run`: Run through playlist preparation without submitting changes.
+- `-n`, `--dry-run`: Perform a trial run without submitting changes or writing files.
 
 ## Configuration
 

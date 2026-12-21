@@ -35,8 +35,8 @@
 2. 配置文件（不覆盖会话环境变量）：
     - 指定 `--config` 时，只读取该文件，不存在时在此创建示例文件并退出
     - 未指定 `--config` 时，读取首个存在的文件：
-        2. 当前目录的 `config.env`（若存在）
-        1. `platformdirs.user_config_path('jellyfin-music-replay') / 'config.env'`（若存在）
+        1. 当前目录的 `config.env`（若存在）
+        2. `platformdirs.user_config_path('jellyfin-music-replay') / 'config.env'`（若存在）
 3. 默认值
 
 当最终必需的环境变量缺失时，提示用户前往找到的配置文件（都不存在时，在 `platformdirs.user_config_path('jellyfin-music-replay')` 创建示例文件 `config.env`）填写。
@@ -72,15 +72,9 @@
 
 ## 选项
 
-以下选项均互斥。
-
 ### `app`—标准运行
 
 执行下方完整流程。
-
-### `app -n`、`app --dry-run`—演练提交
-
-正常执行至流程 5.2.1，流程 5.2.2 改为模拟提交。
 
 ### `app -c`、`app --check`—检查匹配
 
@@ -90,6 +84,17 @@
 PlayTime	PlayCount	ItemName
 {total_durations[index]}	{total_counts[index]}	{items[index]}
 ```
+
+### `app -e`、`app --config`—指定配置
+
+指定配置文件。指定时，配置文件只读取或创建此文件。
+
+### `app -n`、`app --dry-run`—演练运行
+
+在不作任何更改的情况下进行试运行：
+
+- 标准运行，不提交播放列表。
+- 检查匹配，不保存项目至文件。
 
 ## 流程
 

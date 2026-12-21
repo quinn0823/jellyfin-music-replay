@@ -9,10 +9,6 @@ from jellyfin_music_replay.periods import Period
 
 
 class CheckModeTests(unittest.TestCase):
-    def test_dry_run_and_check_are_mutually_exclusive(self) -> None:
-        with self.assertRaises(SystemExit):
-            parse_args(["--dry-run", "--check"])
-
     def test_writes_unmatched_items_in_rank_order(self) -> None:
         period = Period(
             period_type="all_time",

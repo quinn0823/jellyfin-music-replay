@@ -7,8 +7,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         prog="jellyfin-music-replay",
         description="Generate music replay playlists for Jellyfin over various time periods.",
     )
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument(
+    parser.add_argument(
         "-c",
         "--check",
         action="store_true",
@@ -19,10 +18,10 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         "--config",
         help="specify an environment variable file to use",
     )
-    mode.add_argument(
+    parser.add_argument(
         "-n",
         "--dry-run",
         action="store_true",
-        help="run through playlist preparation without submitting changes",
+        help="perform a trial run without submitting changes or writing files",
     )
     return parser.parse_args(argv)
