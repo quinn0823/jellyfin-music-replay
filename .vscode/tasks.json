@@ -7,11 +7,17 @@
             "label": "build",
             "type": "shell",
             "command": "uv build",
-            "problemMatcher": [],
+            "problemMatcher": ["$python"],
             "group": {
                 "kind": "build",
                 "isDefault": true
             }
+        },
+        {
+            "label": "check",
+            "type": "shell",
+            "command": "twine check dist/*",
+            "problemMatcher": ["$python"]
         }
     ]
 }
