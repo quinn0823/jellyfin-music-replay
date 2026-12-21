@@ -151,6 +151,27 @@ Each period type (all time, year, half-year, quarter, month) can be independentl
 > [!NOTE]
 > `%b` and `%B` are not recommended; cannot be sorted chronologically.
 
+## Directories
+
+The program uses the following locations:
+
+| Path                                                | Purpose                                                                 |
+| --------------------------------------------------- | ----------------------------------------------------------------------- |
+| User config directory / `config.env` | Default configuration file.                                             |
+| Current working directory / `config.env`            | Fallback file when no default configuration file exists.  |
+| Path specified by `-e`, `--config`                 | Custom configuration file.                                              |
+| User data directory / `device_id`           | Persistent Jellyfin device ID. It is created automatically. |
+
+The user locations are resolved by `platformdirs` and vary by operating system:
+
+| Operating system | User config directory                       | User data directory                                   |
+| ---------------- | ----------------------------------------------------- | -------------------------------------------------------- |
+| Linux            | `${XDG_CONFIG_HOME:-~/.config}/jellyfin-music-replay` | `${XDG_DATA_HOME:-~/.local/share}/jellyfin-music-replay` |
+| macOS            | `~/Library/Application Support/jellyfin-music-replay` | `~/Library/Application Support/jellyfin-music-replay`    |
+| Windows          | `%LOCALAPPDATA%\jellyfin-music-replay`                | `%LOCALAPPDATA%\jellyfin-music-replay`                   |
+
+The playback database path is user-configured through `PLAYBACK_REPORTING_DB`.
+
 ## Copyright
 
 Licensed under the GNU General Public License v3.0.
